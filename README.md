@@ -4,7 +4,7 @@ Site para montar, analisar e exportar times de Pokémon para as batalhas do Cobb
 
 - **Montar time:** 6 espaços com editor de habilidade, item, natureza, Tera, golpes, EVs e IVs; nota do time, tabela de fraquezas, cobertura ofensiva, checklist de funções, ordem de velocidade e sugestões.
 - **Pokédex:** os 1025 Pokémon com status, stats ideais (natureza, EVs, IVs e status finais nos níveis 50 e 100), habilidades, fraquezas, evoluções, onde nascem no Cobbleverse (raridade, nível, biomas, condições) e golpes por nível. Dados do Cobblemon 1.8.4 + datapacks do Cobbleverse 1.8.1 (`dex.json`).
-- **Builds:** uma build para cada Pokémon do Cobbleverse: ~150 sets competitivos testados (com 14 Megas) e as demais geradas a partir do movepool real de cada Pokémon no Cobblemon 1.8.4.
+- **Builds:** uma build para cada Pokémon do Cobbleverse, priorizando sets testados: ~150 sets do site, sets da Smogon usados no Battle Factory do Pokémon Showdown, movepools curados do Random Battle do Showdown e, só para quem não tem set curado, uma build gerada pelo perfil de status. Todos os golpes são checados contra o movepool do Cobblemon 1.8.4.
 - **Crafts:** as 1966 receitas do modpack Cobbleverse 1.8.1 (Cobblemon, Mega Showdown, TMCraft, Legendary Monuments, CobbleCuisine, LumyMon, Only Bottle Caps, insígnias e datapacks), com grade exata e texturas originais (`recipes.json`, `img/r/`).
 - **Held items:** efeito e receita real de 43 itens de batalha.
 - **Meta:** tier list de Singles e arquétipos de time prontos.
@@ -14,6 +14,7 @@ Site para montar, analisar e exportar times de Pokémon para as batalhas do Cobb
 
 ## Créditos
 
+- Sets: [Pokémon Showdown](https://github.com/smogon/pokemon-showdown) (`data/random-battles`: Battle Factory e Random Battle), feitos pela equipe da Smogon.
 - Sprites dos Pokémon: [PokeAPI/sprites](https://github.com/PokeAPI/sprites). Pokémon © Nintendo / Creatures / Game Freak.
 - Texturas de itens: Minecraft © Mojang; Cobblemon © equipe do Cobblemon.
 - Receitas, espécies e spawns: extraídos dos arquivos do modpack [COBBLEVERSE](https://modrinth.com/modpack/cobbleverse) 1.8.1 e de seus mods (Cobblemon, Mega Showdown, TMCraft, Legendary Monuments, CobbleCuisine, LumyMon). Referências extras: [Cobbledex](https://www.cobbledex.info/craftable-items) e [Wiki do Cobblemon](https://wiki.cobblemon.com/index.php/Items).
