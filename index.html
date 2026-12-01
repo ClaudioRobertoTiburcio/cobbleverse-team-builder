@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cobbleverse Team Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday hobby tool: playful, but exact like a competitive calc
+   IDEA a trainer's PC box from a blocky Cobblemon world, with a pokéball-red lid
+   PICTURE the six-slot team box, each Pokémon a two-tone block in its type colours
+   COLOUR pokéball red band, white / near-black ground, the 18 type colours do the work
+   TYPE Pixelify Sans display + Rubik text
+   LAYOUT laptop: team box left, editor right, analysis below; phone: title, team, editor, analysis */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111216);--ink:light-dark(#16171b,#eef0f4);--mut:light-dark(#596070,#a3a9b7);--pan:light-dark(#f4f5f8,#1a1c22);--pan2:light-dark(#fff,#21242b);--line:light-dark(#dfe2e9,#2d3039);--red:light-dark(#d9262c,#b51d23);--hi:light-dark(#c81e25,#ff6b63);--ok:light-dark(#15803d,#6ee7a0);--warn:light-dark(#b45309,#fbbf24);--bad:light-dark(#b91c1c,#fca5a5)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans",Rubik,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px)}
+h3{font-size:20px;margin-bottom:10px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.band{padding:clamp(22px,3.4vw,48px) max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+/* header */
+.top{background:var(--red);color:#fff;padding-bottom:22px;border-bottom:8px solid #16171b}
+.thead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center}
+.brand{display:flex;gap:14px;align-items:center}
+.brand svg{width:52px;height:52px;flex:none}
+.brand h1{font-size:clamp(30px,4.2vw,48px)}
+.brand p{margin:4px 0 0;opacity:.92}
+.dial{display:flex;gap:12px;align-items:center;grid-row:span 2}
+.dial svg{width:112px;height:112px}
+.dial b{display:block;font:700 40px/1 "Pixelify Sans",sans-serif}
+.dial span{display:block;font-weight:600}
+.dial small{display:block;opacity:.9;font-size:13px;max-width:13em}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.fld{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:600}
+.top .fld input,.top .fld select{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.55);border-radius:8px;color:#fff;padding:9px 10px;min-height:44px;font-size:16px}
+.top .fld option{color:#16171b}
+.top .fld input{width:13em}
+.tb{background:#fff;color:#b51d23;border:0;border-radius:8px;padding:0 14px;min-height:44px;font-weight:600}
+.tb.gh{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.tabs a{color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:10px 10px 0 0;background:rgba(0,0,0,.18);min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+/* chips & tokens */
+.tc{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:5px;margin:0 4px 2px 0;white-space:nowrap}
+.tok{--sz:56px;width:var(--sz);height:var(--sz);flex:none;border-radius:9px;background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50%);box-shadow:inset 0 -6px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.35),0 2px 0 rgba(0,0,0,.25);display:grid;place-items:center;position:relative}
+.tok i{font:700 calc(var(--sz)*.4)/1 "Pixelify Sans",sans-serif;font-style:normal;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45)}
+.tok{background:linear-gradient(135deg,color-mix(in srgb,var(--a) 55%,#fff) 0 50%,color-mix(in srgb,var(--b) 55%,#fff) 50%)}
+.tok img{position:absolute;inset:-12%;width:124%;height:124%;image-rendering:pixelated;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+.tok i{opacity:.0}
+.px.lth{filter:sepia(1) saturate(2.4) hue-rotate(-15deg) brightness(.72)}
+.tok em{position:absolute;right:-5px;top:-5px;background:#16171b;color:#fff;font:700 11px/1 Rubik,sans-serif;font-style:normal;padding:3px 5px;border-radius:6px}
+.tok.sm{--sz:42px}
+.tok.xs{--sz:30px;border-radius:6px}
+.tok.xs em{display:none}
+.tok.lg{--sz:76px}
+/* builder */
+.work{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.h2row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.h2row .sp{flex:1}
+.sb{background:var(--pan);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;font-weight:600}
+.sb:disabled{opacity:.45;cursor:default}
+.pri{background:var(--red);color:#fff;border:0;border-radius:8px;min-height:44px;padding:0 16px;font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px;background:light-dark(#2a2d35,#0b0c0f);border-radius:14px;box-shadow:inset 0 4px 0 rgba(255,255,255,.07)}
+.slot{background:var(--pan2);border:2px solid transparent;border-radius:10px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:10px;cursor:pointer;min-height:150px}
+.slot.on{border-color:var(--hi);box-shadow:0 0 0 3px color-mix(in srgb,var(--hi) 25%,transparent)}
+.slot.empty{align-items:center;justify-content:center;color:light-dark(#596070,#a3a9b7);border:2px dashed light-dark(#c3c7d1,#3c404b);background:light-dark(#f7f8fa,#181a20)}
+.slot.empty.on{border-style:solid}
+.plus{font:700 34px/1 "Pixelify Sans",sans-serif}
+.sh{display:flex;gap:10px;align-items:flex-start}
+.si{flex:1;display:flex;flex-direction:column;gap:2px}
+.nm{font:700 19px/1.1 "Pixelify Sans",sans-serif}
+.meta{font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.x{background:none;border:0;font-size:22px;line-height:1;width:36px;height:36px;border-radius:8px;color:var(--mut)}
+.x:hover{background:var(--pan)}
+.mvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.mc{font-size:13px;background:var(--pan);border-left:4px solid var(--c,#888);border-radius:4px;padding:3px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ed{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:18px;position:sticky;top:12px}
+.eh{display:flex;gap:14px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.eh .si{min-width:10em}
+.eh .nm{font-size:26px}
+.ebt{display:flex;gap:8px;flex-wrap:wrap}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.ed label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.ed input,.ed select,.ov input,.ov select,.ov textarea{background:var(--pan2);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;font-size:16px;width:100%;color:var(--ink)}
+.mvi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.mvi small{font-size:13px;color:var(--mut);min-height:1.5em;display:block}
+.st{display:grid;grid-template-columns:3.2em 2.4em minmax(0,1fr) 4.2em 3.6em 3.2em;gap:6px;align-items:center;font-size:14px;margin-bottom:4px}
+.st.hd{font-size:12.5px;color:var(--mut);font-weight:600}
+.st .num,.st b{text-align:right;font-variant-numeric:tabular-nums}
+.st input[type=number]{min-height:36px;padding:4px 6px;text-align:right}
+.st input[type=range]{width:100%;accent-color:var(--hi);min-height:30px}
+.up{color:var(--bad);font-weight:700}
+.dn{color:light-dark(#1d4ed8,#93c5fd);font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:2px}
+.bar i{display:block;height:100%;border-radius:4px}
+.evt{font-size:13px;color:var(--mut);margin-top:6px}
+.empty-ed{text-align:center;padding:30px 10px}
+.empty-ed p{color:var(--mut)}
+/* analysis */
+.ana{background:var(--pan);border-top:1px solid var(--line)}
+.dt{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;background:var(--pan2);border-radius:10px;overflow:hidden}
+.dt th,.dt td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:center}
+.dt th:first-child,.dt td:first-child{text-align:left}
+.dt th{font-size:13px;color:var(--mut);font-weight:600}
+.dt .tok{margin:auto}
+.x4{background:#dc2626;color:#fff;font-weight:700}
+.x2{background:light-dark(#fde2e2,#4a1d1f);color:light-dark(#b91c1c,#ffb4b0);font-weight:600}
+.x05{background:light-dark(#dcf3e5,#163a28);color:light-dark(#15803d,#8ee0b0)}
+.x025{background:#16a34a;color:#fff;font-weight:700}
+.x0{background:light-dark(#2a2d35,#e5e7eb);color:light-dark(#fff,#111);font-weight:700}
+.badn{color:var(--bad);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.pan{background:var(--pan2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.cov{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:6px}
+.cv{display:flex;flex-direction:column;border-radius:8px;padding:6px 8px 6px 12px;position:relative;background:var(--pan);font-size:14px}
+.cv i{position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:8px 0 0 8px}
+.cv small{font-size:13px;color:var(--mut)}
+.cv.g small{color:var(--ok)}
+.cv.b small{color:var(--bad)}
+.chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.chk li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.chk .dot{width:12px;height:12px;border-radius:3px;flex:none;margin-top:5px;background:var(--ok)}
+.chk li.no .dot{background:var(--warn)}
+.chk li.bad .dot{background:var(--bad)}
+.chk b{display:block}
+.chk span{color:var(--mut)}
+.spr{display:grid;grid-template-columns:30px minmax(0,8em) minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:6px;font-size:14px}
+.spr .bar{height:12px}
+.spr .num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sg{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sg:last-child{border:0}
+.sg>div{flex:1}
+.sg small{display:block;color:var(--mut);font-size:13px}
+/* catalog pages */
+.bar2{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
+.bar2 input,.bar2 select{background:var(--pan2);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;font-size:16px;color:var(--ink)}
+.bar2 input{flex:1 1 220px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.bc{background:var(--pan2);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bc .sh{align-items:center}
+.bc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:0;font-size:14px}
+.bc dt{color:var(--mut)}
+.bc dd{margin:0}
+.bc .mvs{margin-top:2px}
+.bc .row{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.bc .row button{flex:1}
+.stl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;font-size:12.5px;text-align:center}
+.stl b{display:block;font-size:14px;font-variant-numeric:tabular-nums}
+.ic{background:var(--pan2);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px}
+.ic h3{font-size:19px;margin:0}
+.ic p{margin:0;font-size:14.5px;grid-column:1/-1}
+.cat{font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:5px;background:var(--pan);align-self:start;white-space:nowrap}
+.grid3{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:3px;background:light-dark(#8b8b8b,#3a3a3a);padding:4px;border-radius:4px;box-shadow:inset 0 2px 0 rgba(0,0,0,.25)}
+.grid3 span{background:light-dark(#c6c6c6,#555);display:grid;place-items:center;border-radius:2px;box-shadow:inset 2px 2px 0 rgba(0,0,0,.2),inset -2px -2px 0 rgba(255,255,255,.35)}
+.grid3 .px{width:34px;height:34px}
+.px{display:block;flex:none;image-rendering:pixelated}
+.ih{display:flex;gap:8px;align-items:center}
+.ih .px{width:32px;height:32px}
+.ingl{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 10px;font-size:13.5px}
+.ingl li{display:flex;gap:6px;align-items:center}
+.ingl .px{width:22px;height:22px}
+.ingl span{flex:1;color:var(--mut)}
+.ingl b{font-variant-numeric:tabular-nums}
+.out{position:relative}
+.out .px{width:44px;height:44px}
+.out b{position:absolute;right:3px;bottom:1px;color:#fff;font:700 14px/1 "Pixelify Sans",sans-serif;text-shadow:1px 1px 0 #3a3a3a}
+.ing{grid-column:1/-1;font-size:13.5px;color:var(--mut)}
+.ing b{color:var(--ink)}
+.craft{display:flex;gap:12px;align-items:center;grid-column:1/-1;flex-wrap:wrap}
+.craft .arrow{font:700 22px/1 "Pixelify Sans",sans-serif;color:var(--mut)}
+.out{display:grid;place-items:center;width:64px;height:64px;background:light-dark(#c6c6c6,#555);border:3px solid light-dark(#8b8b8b,#3a3a3a);border-radius:4px;font:700 13px/1.05 Rubik,sans-serif;text-align:center;color:#16171b}
+.tier{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:10px;background:var(--pan2)}
+.tier>b{display:grid;place-items:center;font:700 32px/1 "Pixelify Sans",sans-serif;color:#fff}
+.tier>div{display:flex;flex-wrap:wrap;gap:10px;padding:12px}
+.tm{display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;background:none;border:0;padding:4px;border-radius:8px;font-size:13px;text-align:center}
+.tm:hover{background:var(--pan)}
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.arch .pan p{margin:6px 0;font-size:14.5px}
+.mini{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.note{font-size:13.5px;color:var(--mut);max-width:72ch}
+.foot{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.foot a{color:var(--hi)}
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(10,10,14,.6);display:grid;place-items:center;padding:16px;z-index:50}
+.sheet{background:var(--bg);border-radius:14px;width:min(780px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.shh{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.shh .r{display:flex;gap:10px;align-items:center}
+.shh .r h3{flex:1;margin:0}
+.tfil{display:flex;flex-wrap:wrap;gap:4px}
+.tfil button{border:2px solid transparent;border-radius:6px;padding:2px 8px;font-size:12.5px;font-weight:600;min-height:32px}
+.tfil button[aria-pressed=true]{border-color:var(--ink)}
+.pkl{overflow:auto;padding:8px}
+.pkr{display:grid;grid-template-columns:42px minmax(0,1fr) minmax(0,15em) 3em;gap:12px;align-items:center;width:100%;background:none;border:0;border-radius:10px;padding:8px;text-align:left}
+.pkr:hover,.pkr:focus-visible{background:var(--pan)}
+.pkr .bst{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.ov textarea{min-height:300px;font:14px/1.45 ui-monospace,Consolas,monospace;resize:vertical}
+.shb{padding:16px 18px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.shb .r{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#16171b;color:#fff;padding:10px 16px;border-radius:10px;z-index:60;font-weight:500;max-width:90vw}
+@media(max-width:1000px){.work{grid-template-columns:minmax(0,1fr)}.ed{position:static}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.thead{grid-template-columns:minmax(0,1fr)}.dial{grid-row:auto}.pkr{grid-template-columns:42px minmax(0,1fr) 3em}.pkr .stl{display:none}}
+@media(max-width:560px){.slots{grid-template-columns:minmax(0,1fr)}.g2,.mvi{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:3em minmax(0,1fr) 4em 3.4em 3em}.st .bse{display:none}.top .fld input{width:100%}.top .fld{flex:1 1 140px}.tabs a{padding:10px 12px}}
+@media(prefers-reduced-motion:no-preference){.slot{transition:transform .15s,border-color .15s}.slot:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<header class="top band">
+ <div class="in">
+  <div class="thead">
+   <div class="brand">
+    <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#fff" stroke="#16171b" stroke-width="4"/><path d="M2 26a24 24 0 0 1 48 0z" fill="#ff4d4d" stroke="#16171b" stroke-width="4"/><circle cx="26" cy="26" r="8" fill="#fff" stroke="#16171b" stroke-width="4"/></svg>
+    <div><h1>Cobbleverse Team Builder</h1><p>Monte, analise e exporte times para as batalhas do Cobblemon.</p></div>
+   </div>
+   <div class="dial"><svg id="dial" viewBox="0 0 120 120" aria-hidden="true"></svg><div><b id="scTxt">0</b><span id="scLbl">Em construção</span><small id="scSub"></small></div></div>
+   <div class="ctl" id="ctl">
+    <label class="fld"><span>Nome do time</span><input id="tname" maxlength="40"></label>
+    <label class="fld"><span>Nível</span><select id="lvl"><option value="50">50</option><option value="100">100</option></select></label>
+    <label class="fld"><span>Times prontos</span><select id="pre"><option value="">Escolher…</option></select></label>
+    <label class="fld"><span>Times salvos</span><select id="saved"></select></label>
+    <button class="tb" id="bSave">Salvar</button>
+    <button class="tb gh" id="bNew">Novo</button>
+    <button class="tb gh" id="bImp">Importar</button>
+    <button class="tb gh" id="bExp">Exportar</button>
+   </div>
+  </div>
+  <nav class="tabs" aria-label="Seções">
+   <a href="#montar" data-v="montar">Montar time</a>
+   <a href="#builds" data-v="builds">Builds</a>
+   <a href="#itens" data-v="itens">Itens e craft</a>
+   <a href="#meta" data-v="meta">Meta</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<div id="v-montar">
+ <section class="band"><div class="in work">
+  <div>
+   <div class="h2row"><h2>Seu time</h2><span class="mut" id="cnt"></span><span class="sp"></span><button class="sb" id="bUndo" aria-label="Desfazer">Desfazer</button><button class="sb" id="bRedo" aria-label="Refazer">Refazer</button></div>
+   <div class="slots" id="slots"></div>
+  </div>
+  <aside class="ed" id="ed" aria-label="Editor do Pokémon"></aside>
+ </div></section>
+ <section class="band ana"><div class="in">
+  <div class="h2row"><h2 id="defT">Defesa por tipo</h2></div>
+  <p class="mut" id="defS"></p>
+  <div class="scroll"><table class="dt" id="dt"></table></div>
+  <div class="two">
+   <div class="pan"><h3>Cobertura ofensiva</h3><p class="mut" id="offS"></p><div class="cov" id="cov"></div><p class="note" id="covTip"></p></div>
+   <div class="pan"><h3>Checklist de funções</h3><ul class="chk" id="chk"></ul></div>
+  </div>
+  <div class="two">
+   <div class="pan"><h3>Ordem de velocidade</h3><div id="spd"></div><p class="note" id="spdN"></p></div>
+   <div class="pan"><h3>Sugestões para fechar buracos</h3><div id="sug"></div></div>
+  </div>
+ </div></section>
+</div>
+
+<section id="v-builds" class="band" hidden><div class="in">
+ <h2>Builds prontas</h2>
+ <p class="note">Um set competitivo por Pokémon: item, habilidade, natureza, EVs e golpes. Clique em “Usar no time” para jogar no espaço selecionado e ajustar no editor.</p>
+ <div class="bar2"><input id="bq" type="search" placeholder="Buscar Pokémon, golpe ou item…" aria-label="Buscar builds"><select id="bt" aria-label="Filtrar por tipo"></select><select id="br" aria-label="Filtrar por função"><option value="">Todas as funções</option><option>Atacante físico</option><option>Atacante especial</option><option>Setup</option><option>Suporte</option><option>Muralha</option><option>Pivô</option></select><select id="bm" aria-label="Megas"><option value="">Com e sem Mega</option><option value="0">Sem Megas</option><option value="1">Só Megas</option></select></div>
+ <p class="mut" id="bcnt"></p>
+ <div class="cards" id="bl"></div>
+</div></section>
+
+<section id="v-itens" class="band" hidden><div class="in">
+ <h2>Itens e receitas de craft</h2>
+ <p class="note">Receitas do Cobblemon (base do Cobbleverse), conferidas no Cobbledex. A grade mostra os ingredientes; a posição exata pode variar, confira no livro de receitas do jogo. O Cobbleverse pode trocar receitas entre versões.</p>
+ <div class="bar2"><input id="iq" type="search" placeholder="Buscar item ou ingrediente…" aria-label="Buscar itens"><select id="ic" aria-label="Categoria"><option value="">Todas as categorias</option></select></div>
+ <div class="cards" id="il"></div>
+</div></section>
+
+<section id="v-meta" class="band" hidden><div class="in">
+ <h2>Meta de Singles</h2>
+ <p class="note">Tier list de referência para batalhas 6v6 Singles. O Cobblemon usa o motor do Pokémon Showdown, então o meta competitivo vale quase direto. Em PvE (ginásios e treinadores do Cobbleverse) Pokémon resistentes com recuperação rendem mais do que o tier sugere. Clique num Pokémon para abrir a build.</p>
+ <div id="tiers" style="margin-top:16px"></div>
+ <h2 style="margin-top:34px">Arquétipos de time</h2>
+ <p class="note">Estilos que funcionam bem, com os Pokémon-chave. “Carregar” troca o time atual por um exemplo pronto.</p>
+ <div class="arch" id="arch" style="margin-top:14px"></div>
+</div></section>
+</main>
+
+<footer class="band foot"><div class="in">
+ <p><b>Como ler a análise.</b> Na tabela de defesa, 2× e 4× são fraquezas, ½ e ¼ resistências e 0 imunidade; habilidades como Levitate, Flash Fire e Water Absorb e o item Air Balloon entram na conta. A nota soma defesa (40%), cobertura ofensiva (30%) e funções do time (30%).</p>
+ <p>Dados: status base, tipos e habilidades oficiais de ~150 Pokémon competitivos (Gen 1–9) e 14 Megas. Megas só funcionam se o servidor tiver Megas ativas, e apenas uma por batalha. Receitas: <a href="https://www.cobbledex.info/craftable-items">Cobbledex</a> e <a href="https://wiki.cobblemon.com/index.php/Items">Wiki do Cobblemon</a>. Exporte no formato Showdown para testar no simulador.</p>
+</div></footer>
+
+<div class="ov" id="pk" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pkT">
+ <div class="shh"><div class="r"><h3 id="pkT">Escolher Pokémon</h3><button class="x" data-close aria-label="Fechar">×</button></div>
+  <div class="r"><input id="pkq" type="search" placeholder="Buscar por nome…" aria-label="Buscar Pokémon"><select id="pks" aria-label="Ordenar" style="max-width:11em"><option value="n">Nome</option><option value="bst">Total</option><option value="5">Velocidade</option><option value="1">Ataque</option><option value="3">Atq. Especial</option><option value="0">PS</option></select></div>
+  <div class="tfil" id="pkt"></div></div>
+ <div class="pkl" id="pkl"></div>
+</div></div>
+
+<div class="ov" id="md" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mdT">
+ <div class="shh"><div class="r"><h3 id="mdT"></h3><button class="x" data-close aria-label="Fechar">×</button></div></div>
+ <div class="shb"><p class="note" id="mdN"></p><textarea id="mdTx" aria-labelledby="mdT"></textarea><div class="r" id="mdB"></div></div>
+</div></div>
+<div id="toast" role="status" hidden></div>
+<datalist id="dlI"></datalist><datalist id="dlM"></datalist>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=['normal','fire','water','electric','grass','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy'];
+const TN={normal:'Normal',fire:'Fogo',water:'Água',electric:'Elétrico',grass:'Planta',ice:'Gelo',fighting:'Lutador',poison:'Venenoso',ground:'Terrestre',flying:'Voador',psychic:'Psíquico',bug:'Inseto',rock:'Pedra',ghost:'Fantasma',dragon:'Dragão',dark:'Sombrio',steel:'Aço',fairy:'Fada'};
+const TC={normal:'#9fa19f',fire:'#e62829',water:'#2980ef',electric:'#fac000',grass:'#3fa129',ice:'#3dcef3',fighting:'#ff8000',poison:'#9141cb',ground:'#915121',flying:'#81b9ef',psychic:'#ef4179',bug:'#91a119',rock:'#afa981',ghost:'#704170',dragon:'#5060e1',dark:'#624d4e',steel:'#60a1b8',fairy:'#ef70ef'};
+const lite=h=>{const n=parseInt(h.slice(1),16);return .299*(n>>16)+.587*(n>>8&255)+.114*(n&255)>150};
+const chip=t=>`<span class="tc" style="background:${TC[t]};color:${lite(TC[t])?'#15161a':'#fff'}">${TN[t]}</span>`;
+const CH={normal:['','rock steel','ghost'],fire:['grass ice bug steel','fire water rock dragon'],water:['fire ground rock','water grass dragon'],electric:['water flying','electric grass dragon','ground'],grass:['water ground rock','fire grass poison flying bug dragon steel'],ice:['grass ground flying dragon','fire water ice steel'],fighting:['normal ice rock dark steel','poison flying psychic bug fairy','ghost'],poison:['grass fairy','poison ground rock ghost','steel'],ground:['fire electric poison rock steel','grass bug','flying'],flying:['grass fighting bug','electric rock steel'],psychic:['fighting poison','psychic steel','dark'],bug:['grass psychic dark','fire fighting poison flying ghost steel fairy'],rock:['fire ice flying bug','fighting ground steel'],ghost:['psychic ghost','dark','normal'],dragon:['dragon','steel','fairy'],dark:['psychic ghost','fighting dark fairy'],steel:['ice rock fairy','fire water electric steel'],fairy:['fighting dragon dark','fire poison steel']};
+const E={};
+T.forEach(a=>{E[a]={};T.forEach(d=>E[a][d]=1);const [se,nv,im='']=CH[a];se.split(' ').filter(Boolean).forEach(d=>E[a][d]=2);nv.split(' ').filter(Boolean).forEach(d=>E[a][d]=.5);im.split(' ').filter(Boolean).forEach(d=>E[a][d]=0)});
+
+const RAW=`Venusaur|grass/poison|80,82,83,100,100,80|Overgrow,Chlorophyll|Life Orb;Chlorophyll;Modest;0/0/0/252/4/252;Solar Beam,Sludge Bomb,Earth Power,Sleep Powder;fire
+Charizard|fire/flying|78,84,78,109,85,100|Blaze,Solar Power|Heavy-Duty Boots;Blaze;Timid;0/0/0/252/4/252;Flamethrower,Hurricane,Focus Blast,Roost;fire
+Blastoise|water|79,83,100,85,105,78|Torrent,Rain Dish|Leftovers;Torrent;Bold;252/0/252/0/4/0;Scald,Rapid Spin,Ice Beam,Toxic;water
+Alakazam|psychic|55,50,45,135,95,120|Synchronize,Inner Focus,Magic Guard|Life Orb;Magic Guard;Timid;0/0/0/252/4/252;Psychic,Focus Blast,Shadow Ball,Nasty Plot;psychic
+Machamp|fighting|90,130,80,65,85,55|Guts,No Guard,Steadfast|Flame Orb;Guts;Adamant;252/252/0/0/4/0;Close Combat,Facade,Knock Off,Bullet Punch;fighting
+Gengar|ghost/poison|60,65,60,130,75,110|Cursed Body|Life Orb;Cursed Body;Timid;0/0/0/252/4/252;Shadow Ball,Sludge Wave,Focus Blast,Nasty Plot;ghost
+Gyarados|water/flying|95,125,79,60,100,81|Intimidate,Moxie|Heavy-Duty Boots;Moxie;Jolly;0/252/0/0/4/252;Dragon Dance,Waterfall,Earthquake,Crunch;ground
+Lapras|water/ice|130,85,80,85,95,60|Water Absorb,Shell Armor,Hydration|Leftovers;Water Absorb;Modest;252/0/0/252/4/0;Freeze-Dry,Surf,Thunderbolt,Protect;water
+Snorlax|normal|160,110,65,65,110,30|Immunity,Thick Fat,Gluttony|Leftovers;Thick Fat;Careful;252/4/0/0/252/0;Body Slam,Curse,Rest,Sleep Talk;normal
+Dragonite|dragon/flying|91,134,95,100,100,80|Inner Focus,Multiscale|Heavy-Duty Boots;Multiscale;Adamant;0/252/0/0/4/252;Dragon Dance,Extreme Speed,Earthquake,Fire Punch;normal
+Mewtwo|psychic|106,110,90,154,90,130|Pressure,Unnerve|Life Orb;Unnerve;Timid;0/0/0/252/4/252;Psystrike,Ice Beam,Focus Blast,Calm Mind;psychic
+Arcanine|fire|90,110,80,100,80,95|Intimidate,Flash Fire,Justified|Heavy-Duty Boots;Intimidate;Jolly;4/252/0/0/0/252;Flare Blitz,Extreme Speed,Will-O-Wisp,Wild Charge;normal
+Slowbro|water/psychic|95,75,110,100,80,30|Oblivious,Own Tempo,Regenerator|Heavy-Duty Boots;Regenerator;Bold;252/0/252/0/4/0;Scald,Slack Off,Future Sight,Teleport;water
+Starmie|water/psychic|60,75,85,100,85,115|Illuminate,Natural Cure,Analytic|Life Orb;Analytic;Timid;0/0/0/252/4/252;Hydro Pump,Psyshock,Ice Beam,Rapid Spin;water
+Vaporeon|water|130,65,60,110,95,65|Water Absorb,Hydration|Leftovers;Water Absorb;Bold;252/0/252/0/4/0;Scald,Wish,Protect,Haze;water
+Jolteon|electric|65,65,60,110,95,130|Volt Absorb,Quick Feet|Choice Specs;Volt Absorb;Timid;0/0/0/252/4/252;Thunderbolt,Volt Switch,Shadow Ball,Hyper Voice;electric
+Clefable|fairy|95,70,73,95,90,60|Cute Charm,Magic Guard,Unaware|Leftovers;Magic Guard;Bold;252/0/252/0/4/0;Moonblast,Soft-Boiled,Stealth Rock,Knock Off;fairy
+Aerodactyl|rock/flying|80,105,65,60,75,130|Rock Head,Pressure,Unnerve|Focus Sash;Unnerve;Jolly;0/252/0/0/4/252;Stealth Rock,Stone Edge,Earthquake,Taunt;rock
+Articuno|ice/flying|90,85,100,95,125,85|Pressure,Snow Cloak|Heavy-Duty Boots;Pressure;Calm;252/0/4/0/252/0;Freeze-Dry,Hurricane,Roost,Haze;ice
+Zapdos|electric/flying|90,90,85,125,90,100|Pressure,Static|Heavy-Duty Boots;Static;Bold;252/0/252/0/4/0;Discharge,Hurricane,Roost,Volt Switch;electric
+Moltres|fire/flying|90,100,90,125,85,90|Pressure,Flame Body|Heavy-Duty Boots;Flame Body;Timid;0/0/0/252/4/252;Flamethrower,Hurricane,Roost,Will-O-Wisp;fire
+Mew|psychic|100,100,100,100,100,100|Synchronize|Leftovers;Synchronize;Bold;252/0/252/0/4/0;Psychic,Stealth Rock,Will-O-Wisp,Roost;psychic
+Tyranitar|rock/dark|100,134,110,95,100,61|Sand Stream,Unnerve|Leftovers;Sand Stream;Careful;252/4/0/0/252/0;Stealth Rock,Stone Edge,Earthquake,Knock Off;rock
+Scizor|bug/steel|70,130,100,55,80,65|Swarm,Technician,Light Metal|Choice Band;Technician;Adamant;248/252/0/0/8/0;Bullet Punch,U-turn,Knock Off,Superpower;steel
+Heracross|bug/fighting|80,125,75,40,95,85|Swarm,Guts,Moxie|Flame Orb;Guts;Jolly;0/252/0/0/4/252;Close Combat,Facade,Knock Off,Megahorn;fighting
+Skarmory|steel/flying|65,80,140,40,70,70|Keen Eye,Sturdy,Weak Armor|Rocky Helmet;Sturdy;Impish;252/0/252/0/4/0;Spikes,Roost,Body Press,Defog;steel
+Blissey|normal|255,10,10,75,135,55|Natural Cure,Serene Grace,Healer|Heavy-Duty Boots;Natural Cure;Bold;252/0/252/0/4/0;Seismic Toss,Soft-Boiled,Heal Bell,Stealth Rock;normal
+Umbreon|dark|95,65,110,60,130,65|Synchronize,Inner Focus|Leftovers;Synchronize;Careful;252/0/4/0/252/0;Foul Play,Wish,Protect,Yawn;dark
+Espeon|psychic|65,65,60,130,95,110|Synchronize,Magic Bounce|Life Orb;Magic Bounce;Timid;0/0/0/252/4/252;Psyshock,Dazzling Gleam,Shadow Ball,Calm Mind;psychic
+Ampharos|electric|90,75,85,115,90,55|Static,Plus|Leftovers;Static;Modest;252/0/0/252/4/0;Thunderbolt,Volt Switch,Dragon Pulse,Focus Blast;electric
+Kingdra|water/dragon|75,95,95,95,95,85|Swift Swim,Sniper,Damp|Choice Specs;Swift Swim;Modest;0/0/0/252/4/252;Hydro Pump,Draco Meteor,Surf,Ice Beam;water
+Houndoom|dark/fire|75,90,50,110,80,95|Early Bird,Flash Fire,Unnerve|Life Orb;Flash Fire;Timid;0/0/0/252/4/252;Flamethrower,Dark Pulse,Sludge Bomb,Nasty Plot;fire
+Donphan|ground|90,120,120,60,60,50|Sturdy,Sand Veil|Leftovers;Sturdy;Impish;252/0/252/0/4/0;Earthquake,Rapid Spin,Knock Off,Stealth Rock;ground
+Raikou|electric|90,85,75,115,100,115|Pressure,Inner Focus|Leftovers;Pressure;Timid;0/0/0/252/4/252;Thunderbolt,Volt Switch,Shadow Ball,Calm Mind;electric
+Entei|fire|115,115,85,90,75,100|Pressure,Inner Focus|Choice Band;Inner Focus;Adamant;0/252/0/0/4/252;Sacred Fire,Extreme Speed,Stone Edge,Stomping Tantrum;normal
+Suicune|water|100,75,115,90,115,85|Pressure,Inner Focus|Leftovers;Pressure;Bold;252/0/252/0/4/0;Scald,Calm Mind,Rest,Sleep Talk;water
+Lugia|psychic/flying|106,90,130,90,154,110|Pressure,Multiscale|Heavy-Duty Boots;Multiscale;Bold;252/0/252/0/4/0;Aeroblast,Psyshock,Calm Mind,Roost;psychic
+Ho-Oh|fire/flying|106,130,90,110,154,90|Pressure,Regenerator|Heavy-Duty Boots;Regenerator;Adamant;248/252/0/0/8/0;Sacred Fire,Brave Bird,Earthquake,Recover;fire
+Sceptile|grass|70,85,65,105,85,120|Overgrow,Unburden|Life Orb;Overgrow;Timid;0/0/0/252/4/252;Leaf Storm,Giga Drain,Focus Blast,Dragon Pulse;grass
+Blaziken|fire/fighting|80,120,70,110,70,80|Blaze,Speed Boost|Life Orb;Speed Boost;Adamant;0/252/0/0/4/252;Swords Dance,Close Combat,Flare Blitz,Knock Off;fire
+Swampert|water/ground|100,110,90,85,90,60|Torrent,Damp|Leftovers;Torrent;Relaxed;252/0/252/0/4/0;Earthquake,Scald,Stealth Rock,Flip Turn;water
+Gardevoir|psychic/fairy|68,65,65,125,115,80|Synchronize,Trace,Telepathy|Choice Scarf;Trace;Timid;0/0/0/252/4/252;Moonblast,Psychic,Mystical Fire,Trick;fairy
+Breloom|grass/fighting|60,130,80,60,60,70|Effect Spore,Poison Heal,Technician|Toxic Orb;Poison Heal;Jolly;0/252/0/0/4/252;Spore,Swords Dance,Seed Bomb,Mach Punch;grass
+Aggron|steel/rock|70,110,180,60,60,50|Sturdy,Rock Head,Heavy Metal|Leftovers;Sturdy;Impish;252/0/252/0/4/0;Stealth Rock,Heavy Slam,Earthquake,Head Smash;steel
+Medicham|fighting/psychic|60,60,75,60,75,80|Pure Power,Telepathy|Choice Band;Pure Power;Jolly;0/252/0/0/4/252;High Jump Kick,Zen Headbutt,Bullet Punch,Ice Punch;fighting
+Flygon|ground/dragon|80,100,80,80,80,100|Levitate|Choice Scarf;Levitate;Jolly;0/252/0/0/4/252;Earthquake,Outrage,U-turn,Stone Edge;ground
+Milotic|water|95,60,79,100,125,81|Marvel Scale,Competitive,Cute Charm|Leftovers;Competitive;Bold;252/0/252/0/4/0;Scald,Recover,Ice Beam,Haze;water
+Absol|dark|65,130,60,75,60,75|Pressure,Super Luck,Justified|Life Orb;Super Luck;Jolly;0/252/0/0/4/252;Swords Dance,Knock Off,Sucker Punch,Superpower;dark
+Salamence|dragon/flying|95,135,80,110,80,100|Intimidate,Moxie|Heavy-Duty Boots;Moxie;Jolly;0/252/0/0/4/252;Dragon Dance,Dual Wingbeat,Earthquake,Outrage;dragon
+Metagross|steel/psychic|80,135,130,95,90,70|Clear Body,Light Metal|Choice Band;Clear Body;Adamant;252/252/0/0/4/0;Meteor Mash,Zen Headbutt,Earthquake,Bullet Punch;steel
+Latias|dragon/psychic|80,80,90,110,130,110|Levitate|Leftovers;Levitate;Timid;0/0/0/252/4/252;Calm Mind,Dragon Pulse,Psyshock,Recover;dragon
+Latios|dragon/psychic|80,90,80,130,110,110|Levitate|Choice Specs;Levitate;Timid;0/0/0/252/4/252;Draco Meteor,Psyshock,Surf,Trick;dragon
+Kyogre|water|100,100,90,150,140,90|Drizzle|Choice Specs;Drizzle;Modest;0/0/0/252/4/252;Water Spout,Origin Pulse,Thunder,Ice Beam;water
+Groudon|ground|100,150,140,100,90,90|Drought|Leftovers;Drought;Adamant;252/252/0/0/4/0;Precipice Blades,Stealth Rock,Fire Punch,Stone Edge;ground
+Rayquaza|dragon/flying|105,150,90,150,90,95|Air Lock|Life Orb;Air Lock;Adamant;0/252/0/0/4/252;Dragon Dance,Dragon Ascent,Extreme Speed,Earthquake;normal
+Jirachi|steel/psychic|100,100,100,100,100,100|Serene Grace|Leftovers;Serene Grace;Careful;252/0/0/0/224/32;Iron Head,U-turn,Stealth Rock,Wish;steel
+Torterra|grass/ground|95,109,105,75,85,56|Overgrow,Shell Armor|Leftovers;Overgrow;Impish;252/0/252/0/4/0;Wood Hammer,Earthquake,Stealth Rock,Synthesis;grass
+Infernape|fire/fighting|76,104,71,104,71,108|Blaze,Iron Fist|Life Orb;Iron Fist;Jolly;0/252/0/0/4/252;Close Combat,Flare Blitz,Mach Punch,U-turn;fire
+Empoleon|water/steel|84,86,88,111,101,60|Torrent,Competitive|Leftovers;Competitive;Calm;252/0/0/0/252/4;Scald,Stealth Rock,Knock Off,Roost;water
+Staraptor|normal/flying|85,120,70,50,60,100|Intimidate,Reckless|Choice Band;Reckless;Jolly;0/252/0/0/4/252;Brave Bird,Double-Edge,Close Combat,U-turn;normal
+Roserade|grass/poison|60,70,65,125,105,90|Natural Cure,Poison Point,Technician|Life Orb;Natural Cure;Timid;0/0/0/252/4/252;Leaf Storm,Sludge Bomb,Spikes,Synthesis;grass
+Garchomp|dragon/ground|108,130,95,80,85,102|Sand Veil,Rough Skin|Life Orb;Rough Skin;Jolly;0/252/0/0/4/252;Swords Dance,Earthquake,Scale Shot,Stone Edge;dragon
+Lucario|fighting/steel|70,110,70,115,70,90|Steadfast,Inner Focus,Justified|Life Orb;Inner Focus;Timid;0/0/0/252/4/252;Nasty Plot,Aura Sphere,Flash Cannon,Vacuum Wave;fighting
+Hippowdon|ground|108,112,118,68,72,47|Sand Stream,Sand Force|Leftovers;Sand Stream;Impish;252/0/252/0/4/0;Earthquake,Slack Off,Stealth Rock,Toxic;ground
+Weavile|dark/ice|70,120,65,45,85,125|Pressure,Pickpocket|Heavy-Duty Boots;Pickpocket;Jolly;0/252/0/0/4/252;Swords Dance,Triple Axel,Knock Off,Ice Shard;ice
+Magnezone|electric/steel|70,70,115,130,90,60|Magnet Pull,Sturdy,Analytic|Choice Specs;Magnet Pull;Modest;252/0/0/252/4/0;Thunderbolt,Flash Cannon,Volt Switch,Tri Attack;electric
+Togekiss|fairy/flying|85,50,95,120,115,80|Hustle,Serene Grace,Super Luck|Leftovers;Serene Grace;Timid;0/0/0/252/4/252;Air Slash,Dazzling Gleam,Nasty Plot,Roost;fairy
+Gliscor|ground/flying|75,95,125,45,75,95|Hyper Cutter,Sand Veil,Poison Heal|Toxic Orb;Poison Heal;Impish;252/0/252/0/4/0;Earthquake,Knock Off,Spikes,Protect;ground
+Mamoswine|ice/ground|110,130,80,70,60,80|Oblivious,Snow Cloak,Thick Fat|Life Orb;Thick Fat;Jolly;0/252/0/0/4/252;Icicle Crash,Earthquake,Ice Shard,Knock Off;ice
+Gallade|psychic/fighting|68,125,65,65,115,80|Steadfast,Sharpness,Justified|Life Orb;Sharpness;Jolly;0/252/0/0/4/252;Swords Dance,Sacred Sword,Psycho Cut,Leaf Blade;fighting
+Rotom-Wash|electric/water|50,65,107,105,107,86|Levitate|Leftovers;Levitate;Bold;252/0/252/0/4/0;Hydro Pump,Volt Switch,Will-O-Wisp,Pain Split;water
+Dialga|steel/dragon|100,120,120,150,100,90|Pressure,Telepathy|Life Orb;Pressure;Modest;0/0/0/252/4/252;Draco Meteor,Flash Cannon,Fire Blast,Stealth Rock;steel
+Palkia|water/dragon|90,120,100,150,120,100|Pressure,Telepathy|Life Orb;Pressure;Timid;0/0/0/252/4/252;Spacial Rend,Hydro Pump,Fire Blast,Thunderbolt;water
+Heatran|fire/steel|91,90,106,130,106,77|Flash Fire,Flame Body|Leftovers;Flash Fire;Calm;252/0/0/0/252/4;Magma Storm,Earth Power,Stealth Rock,Protect;fire
+Giratina|ghost/dragon|150,100,120,100,120,90|Pressure,Telepathy|Leftovers;Pressure;Bold;252/0/252/0/4/0;Will-O-Wisp,Hex,Dragon Tail,Rest;ghost
+Darkrai|dark|70,90,90,135,90,125|Bad Dreams|Life Orb;Bad Dreams;Timid;0/0/0/252/4/252;Dark Pulse,Sludge Bomb,Focus Blast,Nasty Plot;dark
+Serperior|grass|75,75,95,75,95,113|Overgrow,Contrary|Leftovers;Contrary;Timid;0/0/0/252/4/252;Leaf Storm,Dragon Pulse,Glare,Synthesis;grass
+Excadrill|ground/steel|110,135,60,50,65,88|Sand Rush,Sand Force,Mold Breaker|Leftovers;Mold Breaker;Jolly;0/252/0/0/4/252;Earthquake,Iron Head,Rapid Spin,Swords Dance;ground
+Conkeldurr|fighting|105,140,95,55,65,45|Guts,Sheer Force,Iron Fist|Flame Orb;Guts;Adamant;252/252/0/0/4/0;Drain Punch,Mach Punch,Knock Off,Facade;fighting
+Krookodile|ground/dark|95,117,80,65,70,92|Intimidate,Moxie,Anger Point|Choice Scarf;Intimidate;Jolly;0/252/0/0/4/252;Earthquake,Knock Off,Stone Edge,Close Combat;ground
+Zoroark|dark|60,105,60,120,60,105|Illusion|Life Orb;Illusion;Timid;0/0/0/252/4/252;Nasty Plot,Dark Pulse,Flamethrower,Sludge Bomb;dark
+Reuniclus|psychic|110,65,75,125,85,30|Overcoat,Magic Guard,Regenerator|Life Orb;Magic Guard;Quiet;252/0/0/252/4/0;Trick Room,Psychic,Focus Blast,Shadow Ball;psychic
+Ferrothorn|grass/steel|74,94,131,54,116,20|Iron Barbs,Anticipation|Leftovers;Iron Barbs;Relaxed;252/0/128/0/128/0;Spikes,Leech Seed,Power Whip,Knock Off;grass
+Chandelure|ghost/fire|60,55,90,145,90,80|Flash Fire,Flame Body,Infiltrator|Choice Scarf;Flash Fire;Timid;0/0/0/252/4/252;Shadow Ball,Fire Blast,Energy Ball,Trick;ghost
+Haxorus|dragon|76,147,90,60,70,97|Rivalry,Mold Breaker,Unnerve|Life Orb;Mold Breaker;Jolly;0/252/0/0/4/252;Dragon Dance,Outrage,Earthquake,Close Combat;dragon
+Bisharp|dark/steel|65,125,100,60,70,70|Defiant,Inner Focus,Pressure|Life Orb;Defiant;Adamant;0/252/0/0/4/252;Swords Dance,Sucker Punch,Iron Head,Knock Off;dark
+Hydreigon|dark/dragon|92,105,90,125,90,98|Levitate|Choice Specs;Levitate;Timid;0/0/0/252/4/252;Draco Meteor,Dark Pulse,Fire Blast,U-turn;dark
+Volcarona|bug/fire|85,60,65,135,105,100|Flame Body,Swarm|Heavy-Duty Boots;Flame Body;Timid;0/0/0/252/4/252;Quiver Dance,Flamethrower,Bug Buzz,Giga Drain;fire
+Terrakion|rock/fighting|91,129,90,72,90,108|Justified|Choice Scarf;Justified;Jolly;0/252/0/0/4/252;Close Combat,Stone Edge,Earthquake,Quick Attack;rock
+Landorus-T|ground/flying|89,145,90,105,80,91|Intimidate|Rocky Helmet;Intimidate;Impish;252/0/252/0/4/0;Earthquake,U-turn,Stealth Rock,Stone Edge;ground
+Greninja|water/dark|72,95,67,103,71,122|Torrent,Protean|Life Orb;Protean;Timid;0/0/0/252/4/252;Hydro Pump,Dark Pulse,Ice Beam,U-turn;water
+Talonflame|fire/flying|78,81,71,74,69,126|Flame Body,Gale Wings|Heavy-Duty Boots;Gale Wings;Adamant;0/252/0/0/4/252;Brave Bird,Flare Blitz,Swords Dance,Roost;flying
+Aegislash|steel/ghost|60,50,140,50,140,60|Stance Change|Leftovers;Stance Change;Quiet;252/0/0/252/4/0;King's Shield,Shadow Ball,Flash Cannon,Shadow Sneak;steel
+Sylveon|fairy|95,65,65,110,130,60|Cute Charm,Pixilate|Leftovers;Pixilate;Bold;252/0/252/0/4/0;Hyper Voice,Wish,Protect,Calm Mind;fairy
+Hawlucha|fighting/flying|78,92,75,74,63,118|Limber,Unburden,Mold Breaker|Sitrus Berry;Unburden;Jolly;0/252/0/0/4/252;Swords Dance,Close Combat,Acrobatics,Throat Chop;fighting
+Goodra|dragon|90,100,70,110,150,80|Sap Sipper,Hydration,Gooey|Assault Vest;Sap Sipper;Modest;252/0/0/252/4/0;Draco Meteor,Fire Blast,Sludge Bomb,Thunderbolt;dragon
+Klefki|steel/fairy|57,80,91,80,87,75|Prankster,Magician|Light Clay;Prankster;Calm;252/0/4/0/252/0;Reflect,Light Screen,Thunder Wave,Play Rough;steel
+Incineroar|fire/dark|95,115,90,80,90,60|Blaze,Intimidate|Heavy-Duty Boots;Intimidate;Careful;252/4/0/0/252/0;Flare Blitz,Knock Off,Parting Shot,Will-O-Wisp;fire
+Primarina|water/fairy|80,74,74,126,116,60|Torrent,Liquid Voice|Leftovers;Torrent;Modest;252/0/0/252/4/0;Moonblast,Surf,Calm Mind,Draining Kiss;fairy
+Toxapex|poison/water|50,63,152,53,142,35|Merciless,Limber,Regenerator|Black Sludge;Regenerator;Bold;252/0/252/0/4/0;Scald,Recover,Toxic,Haze;poison
+Lycanroc|rock|75,115,65,55,65,112|Keen Eye,Sand Rush,Steadfast|Life Orb;Sand Rush;Jolly;0/252/0/0/4/252;Swords Dance,Accelerock,Stone Edge,Crunch;rock
+Mimikyu|ghost/fairy|55,90,80,50,105,96|Disguise|Life Orb;Disguise;Jolly;0/252/0/0/4/252;Swords Dance,Play Rough,Shadow Claw,Shadow Sneak;ghost
+Kommo-o|dragon/fighting|75,110,125,100,105,85|Bulletproof,Soundproof,Overcoat|Leftovers;Bulletproof;Jolly;0/252/0/0/4/252;Dragon Dance,Close Combat,Dragon Claw,Iron Head;dragon
+Tapu Koko|electric/fairy|70,115,85,95,75,130|Electric Surge|Choice Specs;Electric Surge;Timid;0/0/0/252/4/252;Thunderbolt,Volt Switch,Dazzling Gleam,U-turn;electric
+Tapu Lele|psychic/fairy|70,85,75,130,115,95|Psychic Surge|Choice Specs;Psychic Surge;Timid;0/0/0/252/4/252;Psychic,Moonblast,Focus Blast,Shadow Ball;psychic
+Tapu Bulu|grass/fairy|70,130,115,85,95,75|Grassy Surge|Choice Band;Grassy Surge;Adamant;252/252/0/0/4/0;Wood Hammer,Horn Leech,Superpower,Stone Edge;grass
+Tapu Fini|water/fairy|70,75,115,95,130,85|Misty Surge|Leftovers;Misty Surge;Calm;252/0/0/0/252/4;Scald,Moonblast,Calm Mind,Taunt;water
+Rillaboom|grass|100,125,90,60,70,85|Overgrow,Grassy Surge|Choice Band;Grassy Surge;Adamant;252/252/0/0/4/0;Grassy Glide,Wood Hammer,Knock Off,U-turn;grass
+Cinderace|fire|80,116,75,65,75,119|Blaze,Libero|Heavy-Duty Boots;Libero;Jolly;0/252/0/0/4/252;Pyro Ball,High Jump Kick,U-turn,Gunk Shot;fire
+Inteleon|water|70,85,65,125,65,120|Torrent,Sniper|Choice Specs;Torrent;Timid;0/0/0/252/4/252;Hydro Pump,Ice Beam,Dark Pulse,U-turn;water
+Corviknight|flying/steel|98,87,105,53,85,67|Pressure,Unnerve,Mirror Armor|Leftovers;Pressure;Impish;252/0/252/0/4/0;Brave Bird,Roost,Defog,U-turn;flying
+Grimmsnarl|dark/fairy|95,120,65,95,75,60|Prankster,Frisk,Pickpocket|Light Clay;Prankster;Careful;252/0/4/0/252/0;Reflect,Light Screen,Spirit Break,Thunder Wave;dark
+Hatterene|psychic/fairy|57,90,95,136,103,29|Healer,Anticipation,Magic Bounce|Life Orb;Magic Bounce;Quiet;252/0/0/252/4/0;Trick Room,Psychic,Dazzling Gleam,Mystical Fire;psychic
+Dragapult|dragon/ghost|88,120,75,100,75,142|Clear Body,Infiltrator,Cursed Body|Choice Specs;Infiltrator;Timid;0/0/0/252/4/252;Draco Meteor,Shadow Ball,Flamethrower,U-turn;ghost
+Urshifu|fighting/dark|100,130,100,63,60,97|Unseen Fist|Choice Band;Unseen Fist;Jolly;0/252/0/0/4/252;Wicked Blow,Close Combat,Sucker Punch,U-turn;dark
+Meowscarada|grass/dark|76,110,70,81,70,123|Overgrow,Protean|Choice Band;Protean;Jolly;0/252/0/0/4/252;Flower Trick,Knock Off,U-turn,Triple Axel;grass
+Skeledirge|fire/ghost|104,75,100,110,75,66|Blaze,Unaware|Heavy-Duty Boots;Unaware;Bold;252/0/252/0/4/0;Torch Song,Hex,Slack Off,Will-O-Wisp;fire
+Quaquaval|water/fighting|85,120,80,85,75,85|Torrent,Moxie|Life Orb;Moxie;Jolly;0/252/0/0/4/252;Aqua Step,Close Combat,Knock Off,Roost;water
+Garganacl|rock|100,100,130,45,90,35|Purifying Salt,Sturdy,Clear Body|Leftovers;Purifying Salt;Careful;252/0/4/0/252/0;Salt Cure,Recover,Stealth Rock,Body Press;rock
+Armarouge|fire/psychic|85,60,100,125,80,75|Flash Fire,Weak Armor|Choice Specs;Flash Fire;Modest;252/0/0/252/4/0;Armor Cannon,Psyshock,Energy Ball,Aura Sphere;fire
+Ceruledge|fire/ghost|75,125,80,60,100,85|Flash Fire,Weak Armor|Life Orb;Flash Fire;Adamant;0/252/0/0/4/252;Bitter Blade,Poltergeist,Swords Dance,Shadow Sneak;fire
+Tinkaton|fairy/steel|85,75,77,70,105,94|Mold Breaker,Own Tempo,Pickpocket|Air Balloon;Mold Breaker;Jolly;252/4/0/0/0/252;Gigaton Hammer,Knock Off,Stealth Rock,Encore;fairy
+Glimmora|rock/poison|83,55,90,130,81,86|Toxic Debris,Corrosion|Focus Sash;Toxic Debris;Timid;0/0/0/252/4/252;Stealth Rock,Mortal Spin,Power Gem,Earth Power;rock
+Annihilape|fighting/ghost|110,115,80,50,90,90|Vital Spirit,Inner Focus,Defiant|Leftovers;Defiant;Careful;252/0/4/0/252/0;Rage Fist,Drain Punch,Bulk Up,Protect;ghost
+Clodsire|poison/ground|130,75,60,45,100,20|Poison Point,Water Absorb,Unaware|Leftovers;Unaware;Careful;252/0/4/0/252/0;Earthquake,Recover,Toxic,Stealth Rock;poison
+Dondozo|water|150,100,115,65,65,35|Unaware,Oblivious,Water Veil|Leftovers;Unaware;Impish;252/0/252/0/4/0;Wave Crash,Curse,Rest,Sleep Talk;water
+Kingambit|dark/steel|100,135,120,60,85,50|Defiant,Supreme Overlord,Pressure|Leftovers;Supreme Overlord;Adamant;252/252/0/0/4/0;Swords Dance,Kowtow Cleave,Sucker Punch,Iron Head;dark
+Baxcalibur|dragon/ice|115,145,92,75,86,87|Thermal Exchange,Ice Body|Loaded Dice;Thermal Exchange;Jolly;0/252/0/0/4/252;Dragon Dance,Glaive Rush,Icicle Spear,Earthquake;dragon
+Gholdengo|steel/ghost|87,60,95,133,91,84|Good as Gold|Choice Specs;Good as Gold;Timid;0/0/0/252/4/252;Make It Rain,Shadow Ball,Focus Blast,Trick;steel
+Great Tusk|ground/fighting|115,131,131,53,53,87|Protosynthesis|Booster Energy;Protosynthesis;Jolly;0/252/0/0/4/252;Headlong Rush,Close Combat,Rapid Spin,Knock Off;ground
+Roaring Moon|dragon/dark|105,139,71,55,101,119|Protosynthesis|Booster Energy;Protosynthesis;Jolly;0/252/0/0/4/252;Dragon Dance,Acrobatics,Knock Off,Earthquake;flying
+Iron Valiant|fairy/fighting|74,130,90,120,60,116|Quark Drive|Booster Energy;Quark Drive;Timid;0/0/0/252/4/252;Calm Mind,Moonblast,Psyshock,Encore;fairy
+Politoed|water|90,75,75,90,100,70|Water Absorb,Damp,Drizzle|Damp Rock;Drizzle;Bold;252/0/252/0/4/0;Scald,Ice Beam,Encore,Protect;water
+Pelipper|water/flying|60,50,100,95,70,65|Keen Eye,Drizzle,Rain Dish|Damp Rock;Drizzle;Bold;252/0/252/0/4/0;Hurricane,Scald,U-turn,Roost;water
+Mega Charizard X|fire/dragon|78,130,111,130,85,100|Tough Claws|Charizardite X;Tough Claws;Jolly;0/252/0/0/4/252;Dragon Dance,Flare Blitz,Dragon Claw,Earthquake;fire
+Mega Charizard Y|fire/flying|78,104,78,159,115,100|Drought|Charizardite Y;Drought;Timid;0/0/0/252/4/252;Fire Blast,Solar Beam,Focus Blast,Roost;fire
+Mega Alakazam|psychic|55,50,65,175,105,150|Trace|Alakazite;Trace;Timid;0/0/0/252/4/252;Psychic,Focus Blast,Shadow Ball,Calm Mind;psychic
+Mega Gengar|ghost/poison|60,65,80,170,95,130|Shadow Tag|Gengarite;Shadow Tag;Timid;0/0/0/252/4/252;Shadow Ball,Sludge Wave,Focus Blast,Destiny Bond;ghost
+Mega Gyarados|water/dark|95,155,109,70,130,81|Mold Breaker|Gyaradosite;Mold Breaker;Jolly;0/252/0/0/4/252;Dragon Dance,Waterfall,Crunch,Earthquake;water
+Mega Scizor|bug/steel|70,150,140,65,100,75|Technician|Scizorite;Technician;Impish;252/4/252/0/0/0;Bullet Punch,U-turn,Roost,Swords Dance;steel
+Mega Tyranitar|rock/dark|100,164,150,95,120,71|Sand Stream|Tyranitarite;Sand Stream;Jolly;0/252/0/0/4/252;Dragon Dance,Stone Edge,Crunch,Earthquake;rock
+Mega Blaziken|fire/fighting|80,160,80,130,80,100|Speed Boost|Blazikenite;Speed Boost;Adamant;0/252/0/0/4/252;Swords Dance,Close Combat,Flare Blitz,Protect;fire
+Mega Gardevoir|psychic/fairy|68,85,65,165,135,100|Pixilate|Gardevoirite;Pixilate;Timid;0/0/0/252/4/252;Hyper Voice,Psyshock,Mystical Fire,Calm Mind;fairy
+Mega Swampert|water/ground|100,150,110,95,110,70|Swift Swim|Swampertite;Swift Swim;Adamant;0/252/0/0/4/252;Waterfall,Earthquake,Ice Punch,Rain Dance;water
+Mega Salamence|dragon/flying|95,145,130,120,90,120|Aerilate|Salamencite;Aerilate;Jolly;0/252/0/0/4/252;Dragon Dance,Double-Edge,Earthquake,Roost;flying
+Mega Metagross|steel/psychic|80,145,150,105,110,110|Tough Claws|Metagrossite;Tough Claws;Jolly;0/252/0/0/4/252;Meteor Mash,Zen Headbutt,Ice Punch,Earthquake;steel
+Mega Garchomp|dragon/ground|108,170,115,120,95,92|Sand Force|Garchompite;Sand Force;Jolly;0/252/0/0/4/252;Swords Dance,Earthquake,Outrage,Stone Edge;dragon
+Mega Lucario|fighting/steel|70,145,88,140,70,112|Adaptability|Lucarionite;Adaptability;Jolly;0/252/0/0/4/252;Swords Dance,Close Combat,Meteor Mash,Extreme Speed;fighting`;
+
+const MOVES='Body Slam:normal:P:85|Double-Edge:normal:P:120|Extreme Speed:normal:P:80|Facade:normal:P:70|Return:normal:P:102|Hyper Voice:normal:S:90|Boomburst:normal:S:140|Quick Attack:normal:P:40|Fake Out:normal:P:40|Tri Attack:normal:S:80|Rapid Spin:normal:P:50|Explosion:normal:P:250|Weather Ball:normal:S:50|Swords Dance:normal:T:0|Recover:normal:T:0|Soft-Boiled:normal:T:0|Slack Off:normal:T:0|Protect:normal:T:0|Substitute:normal:T:0|Tidy Up:normal:T:0|Shell Smash:normal:T:0|Wish:normal:T:0|Belly Drum:normal:T:0|Encore:normal:T:0|Yawn:normal:T:0|Heal Bell:normal:T:0|Glare:normal:T:0|Sleep Talk:normal:T:0|Pain Split:normal:T:0|Tailwind:flying:T:0|Flamethrower:fire:S:90|Fire Blast:fire:S:110|Overheat:fire:S:130|Heat Wave:fire:S:95|Flare Blitz:fire:P:120|Fire Punch:fire:P:75|Fire Fang:fire:P:65|Sacred Fire:fire:P:100|Mystical Fire:fire:S:75|Torch Song:fire:S:80|Bitter Blade:fire:P:90|Armor Cannon:fire:S:120|Pyro Ball:fire:P:120|Magma Storm:fire:S:100|Lava Plume:fire:S:80|Eruption:fire:S:150|Will-O-Wisp:fire:T:0|Sunny Day:fire:T:0|Surf:water:S:90|Hydro Pump:water:S:110|Scald:water:S:80|Waterfall:water:P:80|Aqua Jet:water:P:40|Liquidation:water:P:85|Flip Turn:water:P:60|Wave Crash:water:P:120|Crabhammer:water:P:100|Origin Pulse:water:S:110|Water Spout:water:S:150|Aqua Step:water:P:80|Surging Strikes:water:P:25|Rain Dance:water:T:0|Giga Drain:grass:S:75|Energy Ball:grass:S:90|Leaf Storm:grass:S:130|Solar Beam:grass:S:120|Wood Hammer:grass:P:120|Power Whip:grass:P:120|Seed Bomb:grass:P:80|Grassy Glide:grass:P:70|Flower Trick:grass:P:70|Leaf Blade:grass:P:90|Horn Leech:grass:P:75|Bullet Seed:grass:P:25|Leech Seed:grass:T:0|Spore:grass:T:0|Sleep Powder:grass:T:0|Synthesis:grass:T:0|Strength Sap:grass:T:0|Thunderbolt:electric:S:90|Thunder:electric:S:110|Volt Switch:electric:S:70|Discharge:electric:S:80|Wild Charge:electric:P:90|Thunder Punch:electric:P:75|Volt Tackle:electric:P:120|Rising Voltage:electric:S:70|Thunder Wave:electric:T:0|Ice Beam:ice:S:90|Blizzard:ice:S:110|Freeze-Dry:ice:S:70|Icy Wind:ice:S:55|Ice Shard:ice:P:40|Icicle Crash:ice:P:85|Icicle Spear:ice:P:25|Ice Punch:ice:P:75|Triple Axel:ice:P:20|Ice Spinner:ice:P:80|Aurora Veil:ice:T:0|Haze:ice:T:0|Close Combat:fighting:P:120|Drain Punch:fighting:P:75|Mach Punch:fighting:P:40|Focus Blast:fighting:S:120|Aura Sphere:fighting:S:80|Superpower:fighting:P:120|High Jump Kick:fighting:P:130|Body Press:fighting:P:80|Sacred Sword:fighting:P:90|Vacuum Wave:fighting:S:40|Brick Break:fighting:P:75|Seismic Toss:fighting:P:0|Bulk Up:fighting:T:0|Sludge Bomb:poison:S:90|Sludge Wave:poison:S:95|Gunk Shot:poison:P:120|Poison Jab:poison:P:80|Mortal Spin:poison:P:30|Toxic:poison:T:0|Toxic Spikes:poison:T:0|Earthquake:ground:P:100|Earth Power:ground:S:90|Stomping Tantrum:ground:P:75|Headlong Rush:ground:P:120|High Horsepower:ground:P:95|Precipice Blades:ground:P:120|Scorching Sands:ground:S:70|Spikes:ground:T:0|Shore Up:ground:T:0|Brave Bird:flying:P:120|Hurricane:flying:S:110|Air Slash:flying:S:75|Acrobatics:flying:P:55|Dual Wingbeat:flying:P:40|Drill Peck:flying:P:80|Dragon Ascent:flying:P:120|Aeroblast:flying:S:100|Roost:flying:T:0|Defog:flying:T:0|Psychic:psychic:S:90|Psyshock:psychic:S:80|Psystrike:psychic:S:100|Future Sight:psychic:S:120|Expanding Force:psychic:S:80|Stored Power:psychic:S:20|Zen Headbutt:psychic:P:80|Psycho Cut:psychic:P:70|Calm Mind:psychic:T:0|Trick Room:psychic:T:0|Reflect:psychic:T:0|Light Screen:psychic:T:0|Teleport:psychic:T:0|Trick:psychic:T:0|Rest:psychic:T:0|Cosmic Power:psychic:T:0|Amnesia:psychic:T:0|U-turn:bug:P:70|Bug Buzz:bug:S:90|X-Scissor:bug:P:80|Leech Life:bug:P:80|First Impression:bug:P:90|Megahorn:bug:P:120|Quiver Dance:bug:T:0|Sticky Web:bug:T:0|Stone Edge:rock:P:100|Rock Slide:rock:P:75|Head Smash:rock:P:150|Accelerock:rock:P:40|Salt Cure:rock:P:40|Rock Blast:rock:P:25|Power Gem:rock:S:80|Meteor Beam:rock:S:120|Stealth Rock:rock:T:0|Shadow Ball:ghost:S:80|Hex:ghost:S:65|Shadow Claw:ghost:P:70|Shadow Sneak:ghost:P:40|Poltergeist:ghost:P:110|Phantom Force:ghost:P:90|Rage Fist:ghost:P:50|Destiny Bond:ghost:T:0|Curse:ghost:T:0|Draco Meteor:dragon:S:130|Dragon Pulse:dragon:S:85|Spacial Rend:dragon:S:100|Clanging Scales:dragon:S:110|Outrage:dragon:P:120|Dragon Claw:dragon:P:80|Dragon Darts:dragon:P:50|Scale Shot:dragon:P:25|Glaive Rush:dragon:P:120|Dragon Tail:dragon:P:60|Dragon Dance:dragon:T:0|Knock Off:dark:P:65|Crunch:dark:P:80|Sucker Punch:dark:P:70|Kowtow Cleave:dark:P:85|Foul Play:dark:P:95|Throat Chop:dark:P:80|Wicked Blow:dark:P:75|Lash Out:dark:P:75|Darkest Lariat:dark:P:85|Dark Pulse:dark:S:80|Snarl:dark:S:55|Parting Shot:dark:T:0|Nasty Plot:dark:T:0|Taunt:dark:T:0|Iron Head:steel:P:80|Bullet Punch:steel:P:40|Meteor Mash:steel:P:90|Gigaton Hammer:steel:P:160|Heavy Slam:steel:P:80|Smart Strike:steel:P:70|Flash Cannon:steel:S:80|Make It Rain:steel:S:120|Steel Beam:steel:S:140|Iron Defense:steel:T:0|Shift Gear:steel:T:0|King\'s Shield:steel:T:0|Moonblast:fairy:S:95|Dazzling Gleam:fairy:S:80|Draining Kiss:fairy:S:50|Play Rough:fairy:P:90|Spirit Break:fairy:P:75|Moonlight:fairy:T:0';
+
+const NAT={Hardy:[0,0,'Resistente'],Docile:[0,0,'Dócil'],Serious:[0,0,'Séria'],Bashful:[0,0,'Acanhada'],Quirky:[0,0,'Peculiar'],Lonely:[1,2,'Solitária'],Brave:[1,5,'Corajosa'],Adamant:[1,3,'Firme'],Naughty:[1,4,'Malcriada'],Bold:[2,1,'Ousada'],Relaxed:[2,5,'Relaxada'],Impish:[2,3,'Travessa'],Lax:[2,4,'Frouxa'],Timid:[5,1,'Tímida'],Hasty:[5,2,'Apressada'],Jolly:[5,3,'Alegre'],Naive:[5,4,'Ingênua'],Modest:[3,1,'Modesta'],Mild:[3,2,'Mansa'],Quiet:[3,5,'Quieta'],Rash:[3,4,'Precipitada'],Calm:[4,1,'Calma'],Gentle:[4,2,'Gentil'],Sassy:[4,5,'Atrevida'],Careful:[4,3,'Cuidadosa']};
+const SN=['PS','Atq','Def','AtqE','DefE','Vel'],SD=['HP','Atk','Def','SpA','SpD','Spe'];
+
+/* items: name|category|effect|recipe ("Ing xN, ..." ; "" = not craftable)|obtain note */
+const ITEMS=`Leftovers|Recuperação|Recupera 1/16 do PS máximo no fim de cada turno.||Não tem receita: chance de 2,5% de aparecer ao comer uma maçã (Wiki do Cobblemon).
+Life Orb|Dano|Golpes causam 30% a mais de dano; o portador perde 10% do PS a cada ataque.|Ghast Tear x2, Tinted Glass x4, Golden Apple x2, Ender Pearl x1|Também pode cair de Absol.
+Choice Band|Dano|Ataque ×1,5, mas trava no primeiro golpe usado até trocar.|Quartz x4, Lapis Lazuli x2, Redstone x2, Muscle Band x1|
+Choice Specs|Dano|Atq. Especial ×1,5, mas trava no primeiro golpe até trocar.|Blaze Rod x2, Gold Ingot x3, Wise Glasses x1, Redstone x2|
+Choice Scarf|Velocidade|Velocidade ×1,5, mas trava no primeiro golpe até trocar.|Wool x3, Diamond x3, Silk Scarf x1|
+Focus Sash|Sobrevivência|Com PS cheio, sobrevive a um golpe que nocautearia, ficando com 1 PS.|Blaze Powder x2, Leather x2, Ghast Tear x1|
+Assault Vest|Sobrevivência|Def. Especial ×1,5; só permite golpes de ataque.|Protector x2, Armadillo Scute x3, Leather Chestplate x1|
+Heavy-Duty Boots|Sobrevivência|Ignora hazards de entrada (Stealth Rock, Spikes, Toxic Spikes, Sticky Web).|Obsidian x4, Leather Boots x1, Iron Ingot x2|
+Rocky Helmet|Muralha|Quem acerta com golpe de contato perde 1/6 do PS.|Hard Stone x3, Turtle Scute x2, Golden Helmet x1, Gold Ingot x2|Também cai de Aerodactyl, Dunsparce, Dudunsparce e Kingambit.
+Black Sludge|Recuperação|Tipos Venenoso recuperam 1/16 do PS por turno; os outros perdem 1/8.||Sem receita no Cobbledex. Ingrediente da Toxic Orb; costuma cair de Grimer e Muk.
+Eviolite|Muralha|Defesa e Def. Especial ×1,5 se o Pokémon ainda pode evoluir.|Amethyst Shard x4, Everstone x1|Também cai de Eevee.
+Light Clay|Suporte|Reflect, Light Screen e Aurora Veil duram 8 turnos em vez de 5.|Glow Ink Sac x4, Clay Ball x4, Ender Pearl x1|Também cai de Baltoy, Bronzong, Mr. Mime e outros.
+Weakness Policy|Setup|Ao levar golpe super efetivo: Ataque e Atq. Especial +2.|Paper x4, Glow Ink Sac x1, Gunpowder x1, Fermented Spider Eye x1, Feather x1, Ink Sac x1|
+Toxic Orb|Status|Envenena gravemente o portador no fim do turno. Combina com Poison Heal e Guts.|Fermented Spider Eye x2, Tinted Glass x4, Black Sludge x2, Ender Pearl x1|Também cai de Grimer e Muk.
+Flame Orb|Status|Queima o portador no fim do turno. Combina com Guts e Facade.|Blaze Powder x2, Tinted Glass x4, Ender Pearl x1|Também cai de Heatmor.
+Air Balloon|Sobrevivência|Imune a golpes Terrestres até ser atingido por qualquer golpe.|Wool x3, Phantom Membrane x1, String x1|Também cai de Drifloon, Drifblim e Jigglypuff.
+Expert Belt|Dano|Golpes super efetivos causam 20% a mais.|Blaze Powder x2, Black Belt x1|Também cai de Hawlucha, Lucario, Incineroar e outros.
+Muscle Band|Dano|Golpes físicos causam 10% a mais. Ingrediente da Choice Band.|Leather x4, Gold Ingot x2, Redstone x2|Também cai de Machamp, Conkeldurr e Annihilape.
+Wise Glasses|Dano|Golpes especiais causam 10% a mais. Ingrediente da Choice Specs.|Iron Ingot x3, Glass x2|Também cai de Xatu, Medicham e Noctowl.
+Silk Scarf|Dano|Golpes Normais causam 20% a mais. Ingrediente da Choice Scarf.|Wool x3, String x3, Normal Gem x1|Também cai de Eevee, Skitty e Furfrou.
+Covert Cloak|Sobrevivência|Bloqueia efeitos secundários dos golpes do oponente.|Wool x5, Phantom Membrane x1, Golden Carrot x1|
+Loaded Dice|Dano|Golpes multi-hit acertam 4 ou 5 vezes com mais frequência.|Slime Ball x2, Obsidian x4, Rabbit Foot x1, Iron Ball x2|
+Damp Rock|Clima|Chuva dura 8 turnos em vez de 5.|Dripstone Block x2, Hard Stone x1|
+Heat Rock|Clima|Sol dura 8 turnos em vez de 5.|Dripstone Block x2, Hard Stone x1|
+Smooth Rock|Clima|Tempestade de areia dura 8 turnos em vez de 5.|Dripstone Block x2, Hard Stone x1|
+Icy Rock|Clima|Neve dura 8 turnos em vez de 5.|Dripstone Block x2, Hard Stone x1|
+Red Card|Suporte|Ao ser atingido, força o atacante a trocar.|Paper x4, Red Dye x1|
+Clear Amulet|Sobrevivência|Impede que o oponente reduza os atributos do portador.|String x2, Diamond x2, Gold Ingot x2, Amethyst Shard x1|
+Protective Pads|Dano|O portador ignora efeitos de contato (Rocky Helmet, Iron Barbs…).|Wool x4, Rabbit Hide x1, Iron Ingot x2|
+Safety Goggles|Sobrevivência|Imune a golpes de pó (Spore) e dano de clima.|Turtle Scute x3, Amethyst Shard x3|
+Shell Bell|Recuperação|Recupera 1/8 do dano causado.|Iron Ingot x1, Nautilus Shell x1, Prismarine Shard x1|Também cai de Shellder, Cloyster e Oshawott.
+Scope Lens|Dano|Aumenta a chance de acerto crítico.|Gold Ingot x3, Amethyst Shard x2, Iron Ingot x2|
+Binding Band|Dano|Golpes de prender (Whirlpool, Fire Spin) causam 1/6 por turno.|String x4, Slime Ball x1|
+Iron Ball|Suporte|Reduz a Velocidade à metade e tira a imunidade a Terrestre. Usado com Trick.|Block of Iron x1 (cortador de pedras)|Também cai de Pineco, Forretress e Mawile.
+Ability Shield|Sobrevivência|Impede que a habilidade do portador seja trocada ou anulada.|Iron Ingot x2, Diamond x3, Shield x1, Amethyst Shard x1|Também cai de Aegislash.
+Punching Glove|Dano|Socos causam 10% a mais e não fazem contato.|Wool x4, Gold Ingot x2, Rabbit Hide x1|
+Room Service|Suporte|Na Trick Room, reduz a Velocidade do portador em 1 nível.|Iron Ingot x1, Wool x5, Minecart x1|Também cai de Indeedee.
+Blunder Policy|Setup|Se errar um golpe por precisão, Velocidade +2.|Paper x4, Glowstone Dust x1, Sugar x1, Rabbit Foot x1, Feather x1, Ink Sac x1|
+Terrain Extender|Suporte|Terrenos duram 8 turnos em vez de 5.|Iron Trapdoor x1, String x1, Bone Meal x1, Rabbit Hide x1, Bucket x1|
+Utility Umbrella|Sobrevivência|O portador ignora os efeitos de sol e chuva.|Wool x3, Iron Ingot x1, Flint x1|
+Booster Energy|Setup|Ativa Protosynthesis ou Quark Drive sem precisar de sol ou terreno.||Sem receita no Cobbledex. Confira loot e lojas do seu servidor.
+Sitrus Berry|Recuperação|Recupera 1/4 do PS quando cai abaixo da metade.||Berry: plante e colha a árvore de Sitrus.
+Lum Berry|Status|Cura qualquer status uma vez.||Berry: plante e colha a árvore de Lum.`;
+const ICOL={'Recuperação':'#3fa129','Dano':'#e62829','Velocidade':'#2980ef','Sobrevivência':'#60a1b8','Muralha':'#915121','Suporte':'#9141cb','Setup':'#ef4179','Status':'#704170','Clima':'#3dcef3'};
+const ING=ITEMS.trim().split('\n').map(l=>{const [n,c,e,r,o]=l.split('|');return {n,c,e,r:r?r.split(', ').map(x=>{const m=x.match(/^(.*) x(\d+)(.*)$/);return {i:m[1],q:+m[2],x:m[3]||''}}):[],o:o||''}});
+const IT=ING.map(i=>i.n).concat(['Black Glasses','Charizardite X','Charizardite Y','Alakazite','Gengarite','Gyaradosite','Scizorite','Tyranitarite','Blazikenite','Gardevoirite','Swampertite','Salamencite','Metagrossite','Garchompite','Lucarionite','White Herb','Mental Herb','Power Herb','Eject Button','Throat Spray']);
+
+const DEX=RAW.trim().split('\n').map(l=>{const [n,t,s,a,set]=l.split('|');const [it,ab,na,ev,mv,te]=set.split(';');return {n,t:t.split('/'),s:s.split(',').map(Number),a:a.split(','),set:{it,ab,na,ev:ev.split('/').map(Number),mv:mv.split(','),te},mega:n.startsWith('Mega '),base:n.replace(/^Mega /,'').replace(/ [XY]$/,'')}});
+const BY={};DEX.forEach(p=>BY[p.n.toLowerCase()]=p);
+const MV={};MOVES.split('|').forEach(x=>{const [n,t,c,b]=x.split(':');MV[n.toLowerCase()]={n,t,c,b:+b}});
+const bst=p=>p.s.reduce((a,b)=>a+b,0);
+const P=s=>s&&BY[String(s.sp).toLowerCase()];
+const M=n=>MV[String(n||'').toLowerCase()];
+
+const IMM={Levitate:['ground'],'Flash Fire':['fire'],'Well-Baked Body':['fire'],'Water Absorb':['water'],'Storm Drain':['water'],'Dry Skin':['water'],'Volt Absorb':['electric'],'Lightning Rod':['electric'],'Motor Drive':['electric'],'Sap Sipper':['grass'],'Earth Eater':['ground']};
+const HALF={'Thick Fat':['fire','ice'],'Purifying Salt':['ghost'],Heatproof:['fire'],'Water Bubble':['fire']};
+const dm=(p,ab,it,a)=>{let m=p.t.reduce((x,d)=>x*E[a][d],1);if(IMM[ab]?.includes(a))m=0;if(HALF[ab]?.includes(a))m*=.5;if(it==='Air Balloon'&&a==='ground')m=0;return m};
+const mty=(m,ab)=>{let t=m.t;if(t==='normal'){if(ab==='Pixilate')t='fairy';if(ab==='Aerilate')t='flying';if(ab==='Refrigerate')t='ice'}if(ab==='Liquid Voice'&&['Hyper Voice','Boomburst'].includes(m.n))t='water';return t};
+const tok=(p,c='')=>{const [a,b=a]=p.t;return `<span class="tok ${c}" style="--a:${TC[a]};--b:${TC[b]}" aria-hidden="true"><i>${esc(p.base.replace(/[^A-Za-z]/g,'').slice(0,2))}</i><img src="${SRC('poke/'+p.n.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png')}" alt="" loading="lazy">${p.mega?'<em>M</em>':''}</span>`};
+const mk=p=>({sp:p.n,ab:p.set.ab,it:p.set.it,na:p.set.na,ev:[...p.set.ev],iv:[31,31,31,31,31,31],mv:[...p.set.mv],te:p.set.te});
+
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let S={name:'',lvl:100,team:[null,null,null,null,null,null],sel:0};
+const stat=(p,s,i)=>{const L=S.lvl,x=Math.floor((2*p.s[i]+(+s.iv[i]||0)+Math.floor((+s.ev[i]||0)/4))*L/100);if(!i)return x+L+10;const n=NAT[s.na]||[0,0];const m=n[0]!==n[1]?(n[0]===i?1.1:n[1]===i?.9:1):1;return Math.floor((x+5)*m)};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,2600)};
+
+/* roles for builds filter */
+const HZ=['Stealth Rock','Spikes','Toxic Spikes','Sticky Web'],RM=['Rapid Spin','Defog','Mortal Spin','Tidy Up'],PV=['U-turn','Volt Switch','Flip Turn','Parting Shot','Teleport'],RC=['Recover','Roost','Soft-Boiled','Slack Off','Synthesis','Moonlight','Shore Up','Wish','Strength Sap','Rest','Pain Split'],SU=['Swords Dance','Dragon Dance','Calm Mind','Nasty Plot','Quiver Dance','Bulk Up','Shell Smash','Belly Drum','Iron Defense','Shift Gear','Curse','Tidy Up'],SC=['Tailwind','Trick Room','Thunder Wave','Icy Wind','Sticky Web'],PR=['Extreme Speed','Quick Attack','Fake Out','Aqua Jet','Ice Shard','Mach Punch','Vacuum Wave','Shadow Sneak','Bullet Punch','Sucker Punch','Accelerock','Grassy Glide'],STS=['Will-O-Wisp','Toxic','Thunder Wave','Spore','Sleep Powder','Yawn','Glare'],SCR=['Reflect','Light Screen','Aurora Veil'];
+const roles=(s,p)=>{const mv=s.mv,ms=mv.map(M).filter(Boolean),ph=ms.filter(m=>m.c==='P'&&m.b).length,sp=ms.filter(m=>m.c==='S').length,st=ms.filter(m=>m.c==='T').length,r=[];
+ if(ph>sp&&ph>=2)r.push('Atacante físico');if(sp>ph&&sp>=2)r.push('Atacante especial');if(mv.some(m=>SU.includes(m)))r.push('Setup');if(st>=2||mv.some(m=>HZ.includes(m)||SCR.includes(m)))r.push('Suporte');if((s.ev[2]+s.ev[4]>=250)&&(mv.some(m=>RC.includes(m))||s.ab==='Regenerator'||s.ab==='Poison Heal'))r.push('Muralha');if(mv.some(m=>PV.includes(m)))r.push('Pivô');return r};
+
+/* ---------- analysis ---------- */
+function analyze(){
+ const mem=S.team.map(s=>s&&P(s)?{s,p:P(s)}:null).filter(Boolean);
+ const def=T.map(t=>{const ms=S.team.map(s=>{const p=P(s);return p?dm(p,s.ab,s.it,t):null});return {t,ms,w:ms.filter(m=>m!==null&&m>1).length,r:ms.filter(m=>m!==null&&m<1).length,x4:ms.some(m=>m>=4)}});
+ const off=T.map(t=>{let best=mem.length?0:-1,n=0;mem.forEach(({s})=>{let b=0;s.mv.map(M).filter(Boolean).forEach(m=>{if(m.c==='T'||!m.b)return;let e=E[mty(m,s.ab)][t];if(m.n==='Freeze-Dry'&&t==='water')e=2;b=Math.max(b,e)});if(b>1)n++;best=Math.max(best,b)});return {t,best,n}});
+ const who=list=>mem.filter(({s})=>s.mv.some(m=>list.includes(m))).map(({s,p})=>`${p.n} (${s.mv.filter(m=>list.includes(m)).join(', ')})`);
+ let ph=0,sp=0;mem.forEach(({s})=>{const ms=s.mv.map(M).filter(Boolean);const a=ms.filter(m=>m.c==='P'&&m.b).length,b=ms.filter(m=>m.c==='S').length;if(a>b)ph++;else if(b>a)sp++;else if(a)ph+=.5,sp+=.5});
+ const rec=who(RC).concat(mem.filter(({s})=>['Regenerator','Poison Heal'].includes(s.ab)).map(({p,s})=>`${p.n} (${s.ab})`));
+ const spc=who(SC).concat(mem.filter(({s})=>s.it==='Choice Scarf'||['Speed Boost','Swift Swim','Chlorophyll','Sand Rush','Unburden'].includes(s.ab)).map(({p,s})=>`${p.n} (${s.it==='Choice Scarf'?'Choice Scarf':s.ab})`));
+ const megas=mem.filter(m=>m.p.mega).length;
+ const bases=mem.map(m=>m.p.base),dupS=[...new Set(bases.filter((b,i)=>bases.indexOf(b)!==i))];
+ const its=mem.map(m=>m.s.it).filter(Boolean),dupI=[...new Set(its.filter((b,i)=>its.indexOf(b)!==i))];
+ const L=(a,none)=>a.length?a.join(' · '):none;
+ const chk=[
+  {k:'Hazards de entrada',ok:who(HZ).length>0,t:L(who(HZ),'Ninguém coloca Stealth Rock ou Spikes. Eles desgastam cada troca do rival.'),key:1},
+  {k:'Remoção de hazards',ok:who(RM).length>0,t:L(who(RM),'Sem Rapid Spin, Defog ou Mortal Spin. Heavy-Duty Boots ajuda quem é fraco a Pedra.'),key:1},
+  {k:'Pivô',ok:who(PV).length>0,t:L(who(PV),'Sem U-turn, Volt Switch ou Flip Turn para trocar mantendo o ritmo.'),key:1},
+  {k:'Recuperação',ok:rec.length>0,t:L(rec,'Ninguém recupera PS. Times de ginásio longos sofrem sem isso.'),key:1},
+  {k:'Controle de velocidade',ok:spc.length+who(PR).length>0,t:L(spc.concat(who(PR).map(x=>x+' prioridade')),'Sem Scarf, prioridade, Trick Room ou Thunder Wave.'),key:1},
+  {k:'Equilíbrio físico / especial',ok:mem.length<3||(ph>=1&&sp>=1&&Math.abs(ph-sp)<=3),t:`${Math.round(ph)} físico(s) · ${Math.round(sp)} especial(is). ${ph&&sp?'Difícil de parar com uma muralha só.':'Uma única muralha pode segurar o time todo.'}`,key:1},
+  {k:'Setup / condição de vitória',ok:who(SU).length>0,t:L(who(SU),'Nenhum golpe de setup. Funciona se o time tiver muito dano bruto.')},
+  {k:'Status',ok:who(STS).length>0,t:L(who(STS),'Sem Will-O-Wisp, Toxic ou Spore para enfraquecer ameaças.')}
+ ];
+ if(megas>1)chk.push({k:'Megas',ok:false,bad:1,t:`${megas} Megas no time: só uma pode megaevoluir por batalha.`});
+ if(dupS.length)chk.push({k:'Espécie repetida',ok:false,bad:1,t:dupS.join(', ')+' aparece duas vezes. A maioria das regras proíbe.'});
+ if(dupI.length)chk.push({k:'Item repetido',ok:false,t:dupI.join(', ')+' repetido. Permitido no Cobblemon, proibido em muitos torneios.'});
+ const probs=def.filter(d=>d.w>=3||d.w-d.r>=2);
+ let pen=0;def.forEach(d=>{pen+=Math.max(0,d.w-d.r-1)*6+(d.w>=3?6:0)+(d.x4?2:0)});
+ const ds=mem.length?Math.max(0,100-pen):0,os=mem.length?Math.round(off.filter(o=>o.best>1).length/18*100):0;
+ const ks=chk.filter(c=>c.key),rs=mem.length?Math.max(0,Math.round(ks.filter(c=>c.ok).length/ks.length*100)-(megas>1?15:0)-(dupS.length?15:0)):0;
+ const score=Math.round((.4*ds+.3*os+.3*rs)*Math.sqrt(mem.length/6));
+ return {mem,def,off,chk,probs,ds,os,rs,score};
+}
+
+/* ---------- builder render ---------- */
+const mcls=m=>m===null?'':m===0?'x0':m<=.25?'x025':m<1?'x05':m>=4?'x4':m>1?'x2':'';
+const mtxt=m=>m===null?'':m===0?'0':m<=.125?'⅛':m<=.25?'¼':m<1?'½':m>=4?'4×':m>1?'2×':'·';
+function card(s,i){
+ const p=P(s);
+ if(!p)return `<button class="slot empty${i===S.sel?' on':''}" data-slot="${i}"><span class="plus">+</span><span>Adicionar Pokémon</span><small>Espaço ${i+1}</small></button>`;
+ const mv=s.mv.map(m=>{const o=M(m);if(!m)return '<span class="mc">—</span>';return `<span class="mc" style="--c:${o&&o.c!=='T'?TC[mty(o,s.ab)]:o?'#8a8f9c':'#bbb'}">${esc(m)}</span>`}).join('');
+ return `<div class="slot${i===S.sel?' on':''}" data-slot="${i}" tabindex="0" role="button" aria-label="Editar ${esc(p.n)}"><div class="sh">${tok(p)}<div class="si"><span class="nm">${esc(p.n)}</span><span>${p.t.map(chip).join('')}</span><span class="meta">${esc(s.it||'Sem item')} · ${esc(s.ab)}</span></div><button class="x" data-rm="${i}" aria-label="Remover ${esc(p.n)}">×</button></div><div class="mvs">${mv}</div></div>`;
+}
+function renderSlots(){$('#slots').innerHTML=S.team.map(card).join('');$('#cnt').textContent=S.team.filter(P).length+'/6'}
+const minfo=(n,ab)=>{const o=M(n);if(!n)return '';if(!o)return 'Golpe fora da lista: só aparece na exportação.';return `${chip(o.c==='T'?o.t:mty(o,ab))} ${o.c==='P'?'Físico':o.c==='S'?'Especial':'Status'}${o.b?' · poder '+o.b:''}`};
+function renderEd(){
+ const s=S.team[S.sel],p=P(s),ed=$('#ed');
+ if(!p){ed.innerHTML=`<div class="empty-ed"><h3>Espaço ${S.sel+1} vazio</h3><p>Escolha um Pokémon. A build recomendada vem preenchida e você ajusta o que quiser.</p><button class="pri" data-act="pick">Escolher Pokémon</button></div>`;return}
+ const ab=p.a.includes(s.ab)?p.a:p.a.concat(s.ab);
+ const n=NAT[s.na]||[0,0];
+ ed.innerHTML=`<div class="eh">${tok(p,'lg')}<div class="si"><span class="nm">${esc(p.n)}</span><span>${p.t.map(chip).join('')}</span><span class="meta">Total base ${bst(p)} · ${roles(s,p).join(', ')||'Misto'}</span></div><div class="ebt"><button class="sb" data-act="pick">Trocar</button><button class="sb" data-act="rec">Build recomendada</button></div></div>
+ <div class="g2">
+  <label>Habilidade<select id="fab" data-f="ab">${ab.map(a=>`<option${a===s.ab?' selected':''}>${esc(a)}</option>`).join('')}</select></label>
+  <label>Item<input id="fit" data-f="it" list="dlI" value="${esc(s.it)}" placeholder="Sem item"></label>
+  <label>Natureza<select id="fna" data-f="na">${Object.entries(NAT).map(([k,v])=>`<option value="${k}"${k===s.na?' selected':''}>${k} (${v[2]}) ${v[0]!==v[1]?'+'+SN[v[0]]+' −'+SN[v[1]]:'neutra'}</option>`).join('')}</select></label>
+  <label>Tera Type<select id="fte" data-f="te">${T.map(t=>`<option value="${t}"${t===s.te?' selected':''}>${TN[t]}</option>`).join('')}</select></label>
+ </div>
+ <h3>Golpes</h3>
+ <div class="mvi">${[0,1,2,3].map(i=>`<label>Golpe ${i+1}<input id="fmv${i}" data-f="mv" data-i="${i}" list="dlM" value="${esc(s.mv[i]||'')}"><small id="mi${i}">${minfo(s.mv[i],s.ab)}</small></label>`).join('')}</div>
+ <h3>Atributos no nível ${S.lvl}</h3>
+ <div class="st hd"><span>Stat</span><span class="bse">Base</span><span>EVs</span><span></span><span>IV</span><span style="text-align:right">Final</span></div>
+ ${SN.map((nm,i)=>`<div class="st"><span class="${n[0]!==n[1]&&n[0]===i?'up':n[0]!==n[1]&&n[1]===i?'dn':''}">${nm}</span><span class="bse num">${p.s[i]}</span><span><input type="range" min="0" max="252" step="4" value="${s.ev[i]}" data-f="ev" data-i="${i}" id="evr${i}" aria-label="EVs de ${nm}"><span class="bar"><i id="sb${i}"></i></span></span><input type="number" min="0" max="252" step="4" value="${s.ev[i]}" data-f="ev" data-i="${i}" id="evn${i}" aria-label="EVs de ${nm} (número)"><input type="number" min="0" max="31" value="${s.iv[i]}" data-f="iv" data-i="${i}" id="iv${i}" aria-label="IV de ${nm}"><b id="sf${i}"></b></div>`).join('')}
+ <p class="evt" id="evt"></p>`;
+ updStats();
+}
+function updStats(){
+ const s=S.team[S.sel],p=P(s);if(!p||!$('#evt'))return;
+ SN.forEach((_,i)=>{const v=stat(p,s,i),ref=(i?500:714)*S.lvl/100,b=p.s[i];$('#sf'+i).textContent=v;const bar=$('#sb'+i);bar.style.width=Math.min(100,v/ref*100)+'%';bar.style.background=b<60?'#dc2626':b<90?'#f59e0b':b<110?'#22c55e':'#14b8a6'});
+ const t=s.ev.reduce((a,b)=>a+b,0);$('#evt').textContent=`EVs usados: ${t}/510 · restam ${510-t}. No Cobblemon os EVs vêm de batalhas e vitaminas; a natureza muda com Mints.`;
+}
+function renderAna(){
+ const A=analyze();
+ const head=S.team.map((s,i)=>{const p=P(s);return `<th>${p?tok(p,'xs')+`<span class="sr">${esc(p.n)}</span>`:`<span class="mut">${i+1}</span>`}</th>`}).join('');
+ $('#dt').innerHTML=`<thead><tr><th>Golpe do rival</th>${head}<th>Fracos</th><th>Resistem</th></tr></thead><tbody>${A.def.map(d=>`<tr><td>${chip(d.t)}</td>${d.ms.map(m=>`<td class="${mcls(m)}">${mtxt(m)}</td>`).join('')}<td class="${d.w>=3||d.w-d.r>=2?'badn':''}">${d.w}</td><td>${d.r}</td></tr>`).join('')}</tbody>`;
+ $('#defT').textContent=!A.mem.length?'Defesa por tipo':A.probs.length?`${A.probs.length} tipo${A.probs.length>1?'s':''} ameaça${A.probs.length>1?'m':''} seu time`:'Defesa bem distribuída';
+ $('#defS').textContent=!A.mem.length?'Adicione Pokémon para ver fraquezas e resistências.':A.probs.length?'Pontos fracos: '+A.probs.map(d=>`${TN[d.t]} (${d.w} fraco${d.w>1?'s':''}, ${d.r} resiste${d.r===1?'':'m'})`).join(' · ')+'.':'Nenhum tipo acerta super efetivo em vários membros sem ter quem resista.';
+ const cov=A.off.filter(o=>o.best>1).length;
+ $('#offS').textContent=A.mem.length?`${cov} de 18 tipos levam golpe super efetivo do seu time.`:'Os golpes do time aparecem aqui.';
+ $('#cov').innerHTML=A.off.map(o=>`<div class="cv ${o.best>1?'g':o.best===1?'n':o.best<0?'':'b'}"><i style="background:${TC[o.t]}"></i><b>${TN[o.t]}</b><small>${o.best<0?'—':o.best>1?`${o.n} membro${o.n>1?'s':''} com 2×`:o.best===1?'só neutro':o.best===0?'ninguém acerta':'só resistido'}</small></div>`).join('');
+ const miss=A.off.filter(o=>o.best>=0&&o.best<=1).map(o=>o.t);
+ const help=T.map(a=>({a,n:miss.filter(d=>E[a][d]>1).length})).filter(x=>x.n).sort((x,y)=>y.n-x.n).slice(0,4);
+ $('#covTip').textContent=miss.length&&A.mem.length?`Sem super efetivo contra ${miss.map(t=>TN[t]).join(', ')}. Golpes que ajudam: ${help.map(h=>`${TN[h.a]} (${h.n})`).join(', ')}.`:'';
+ $('#chk').innerHTML=A.chk.map(c=>`<li class="${c.ok?'ok':c.bad?'bad':'no'}"><span class="dot"></span><div><b>${c.k}</b><span>${esc(c.t)}</span></div></li>`).join('');
+ const sp=A.mem.map(({s,p})=>{const v=stat(p,s,5);return {p,v,sc:s.it==='Choice Scarf'?Math.floor(v*1.5):0}}).sort((a,b)=>Math.max(b.v,b.sc)-Math.max(a.v,a.sc));
+ const mx=Math.max(1,...sp.map(x=>Math.max(x.v,x.sc)));
+ $('#spd').innerHTML=sp.map(x=>`<div class="spr">${tok(x.p,'xs')}<span>${esc(x.p.n)}</span><span class="bar"><i style="width:${x.v/mx*100}%;background:${TC[x.p.t[0]]}"></i></span><span class="num">${x.v}${x.sc?` · ${x.sc} c/ Scarf`:''}</span></div>`).join('')||'<p class="mut">Sem Pokémon ainda.</p>';
+ const ref=stat({s:[0,0,0,0,0,100]},{iv:[31,31,31,31,31,31],ev:[0,0,0,0,0,252],na:'Jolly'},5),ref2=stat({s:[0,0,0,0,0,100]},{iv:[31,31,31,31,31,31],ev:[0,0,0,0,0,0],na:'Hardy'},5);
+ $('#spdN').textContent=`Referência no nível ${S.lvl}: base 100 com 252 EVs e natureza +Vel = ${ref}; sem investimento = ${ref2}.`;
+ renderSug(A);
+ const sc=A.score,r=46,c=2*Math.PI*r;
+ $('#dial').innerHTML=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="12"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c*sc/100} ${c}" transform="rotate(-90 60 60)"/>`;
+ $('#scTxt').textContent=sc;$('#scLbl').textContent=sc>=80?'Time sólido':sc>=60?'Bom, com ajustes':sc>=40?'Precisa de reforço':'Em construção';
+ $('#scSub').textContent=`Defesa ${A.ds} · Ataque ${A.os} · Funções ${A.rs}`;
+}
+function renderSug(A){
+ const inT=new Set(A.mem.map(m=>m.p.base)),hasMega=A.mem.some(m=>m.p.mega),full=A.mem.length>=6;
+ let list=[],why;
+ const pool=DEX.filter(p=>!inT.has(p.base)&&(!p.mega||!hasMega));
+ const weak2=A.def.filter(d=>d.w>=2).map(d=>d.t);
+ if(!A.mem.length){$('#sug').innerHTML='<p class="mut">Comece pelo Pokémon que você mais gosta; as sugestões aparecem conforme o time cresce.</p>';return}
+ if(A.probs.length){
+  list=pool.map(p=>{let sc=0;const rs=[];A.probs.forEach(d=>{const m=dm(p,p.set.ab,p.set.it,d.t);if(m===0){sc+=3;rs.push(TN[d.t]+' (imune)')}else if(m<1){sc+=2;rs.push(TN[d.t])}else if(m>1)sc-=3});weak2.forEach(t=>{if(dm(p,p.set.ab,p.set.it,t)>1)sc-=1});return {p,sc:sc+bst(p)/300,why:'Resiste a '+rs.join(', ')}}).filter(x=>x.sc>2.5);
+ }else{
+  const gap=A.chk.find(c=>c.key&&!c.ok&&c.k!=='Equilíbrio físico / especial');
+  const L={'Hazards de entrada':HZ,'Remoção de hazards':RM,'Pivô':PV,'Recuperação':RC,'Controle de velocidade':PR.concat(SC)};
+  if(gap&&L[gap.k]){list=pool.filter(p=>p.set.mv.some(m=>L[gap.k].includes(m))).map(p=>{let sc=bst(p)/300;weak2.forEach(t=>{if(dm(p,p.set.ab,p.set.it,t)>1)sc-=1});return {p,sc,why:`Cobre “${gap.k}” com ${p.set.mv.filter(m=>L[gap.k].includes(m)).join(', ')}`}})}
+ }
+ list.sort((a,b)=>b.sc-a.sc);list=list.slice(0,4);
+ $('#sug').innerHTML=list.length?list.map(x=>`<div class="sg">${tok(x.p,'sm')}<div><b>${esc(x.p.n)}</b> ${x.p.t.map(chip).join('')}<small>${esc(x.why)}</small></div><button class="sb" data-add="${esc(x.p.n)}">${full?'Trocar pelo selecionado':'Adicionar'}</button></div>`).join(''):'<p class="mut">Nada urgente: o time cobre os tipos e funções principais.</p>';
+}
+function renderTop(){$('#tname').value=S.name;$('#lvl').value=String(S.lvl)}
+function all(){renderTop();renderSlots();renderEd();renderAna();updUndo()}
+
+/* ---------- history & storage ---------- */
+let H=[],hi=-1;
+const snap=()=>JSON.stringify({name:S.name,lvl:S.lvl,team:S.team});
+function commit(){const j=snap();if(H[hi]===j)return;H=H.slice(0,hi+1);H.push(j);if(H.length>80)H.shift();hi=H.length-1;LS.set('cvtb-cur',JSON.parse(j));updUndo()}
+function load(o){S.name=o.name||'';S.lvl=o.lvl===50?50:100;S.team=[0,1,2,3,4,5].map(i=>{const s=o.team&&o.team[i];return s&&P(s)?{...mk(P(s)),...s,ev:(s.ev||[0,0,0,0,0,0]).map(Number),iv:(s.iv||[31,31,31,31,31,31]).map(Number),mv:[0,1,2,3].map(k=>(s.mv||[])[k]||'')}:null})}
+function updUndo(){$('#bUndo').disabled=hi<=0;$('#bRedo').disabled=hi>=H.length-1}
+const undo=d=>{const n=hi+d;if(n<0||n>=H.length)return;hi=n;load(JSON.parse(H[hi]));LS.set('cvtb-cur',JSON.parse(H[hi]));all()};
+
+/* ---------- presets / archetypes ---------- */
+const ARCH=[
+ {n:'Balance clássico',d:'Pokémon resistentes com recuperação seguram o jogo enquanto Dragapult e Great Tusk pressionam. O estilo mais seguro para ginásios e PvP.',t:['Garganacl','Corviknight','Gholdengo','Great Tusk','Dragapult','Primarina'],k:'Recuperação, remoção de hazards, pivô.'},
+ {n:'Hyper Offense',d:'Lead com Stealth Rock e Focus Sash, depois atacantes rápidos que ganham com setup. Vence antes do rival se organizar.',t:['Glimmora','Meowscarada','Roaring Moon','Iron Valiant','Kingambit','Dragapult'],k:'Velocidade, setup, prioridade de Kingambit.'},
+ {n:'Chuva',d:'Pelipper liga a chuva: Água fica 50% mais forte, Fogo enfraquece e Swift Swim dobra a velocidade. Damp Rock estende para 8 turnos.',t:['Pelipper','Kingdra','Mega Swampert','Ferrothorn','Zapdos','Hydreigon'],k:'Drizzle + Swift Swim. Thunder e Hurricane nunca erram na chuva.'},
+ {n:'Sol',d:'Mega Charizard Y traz Drought: Fogo 50% mais forte, Solar Beam sem carga e Chlorophyll dobra a velocidade. Protosynthesis ativa de graça.',t:['Mega Charizard Y','Venusaur','Great Tusk','Heatran','Roaring Moon','Kingambit'],k:'Drought + Chlorophyll + Protosynthesis.'},
+ {n:'Areia',d:'Tyranitar e Hippowdon trazem tempestade de areia: Pedra ganha Def. Especial e Excadrill dobra a velocidade com Sand Rush.',t:['Tyranitar','Excadrill','Hippowdon','Landorus-T','Corviknight','Clefable'],k:'Sand Stream + Sand Rush. Smooth Rock estende a areia.'},
+ {n:'Trick Room',d:'Por 5 turnos o mais lento ataca primeiro. Hatterene e Reuniclus montam; Conkeldurr e Snorlax arrasam.',t:['Hatterene','Reuniclus','Conkeldurr','Snorlax','Kingambit','Dondozo'],k:'IV 0 e natureza −Vel nos atacantes lentos.'},
+ {n:'Stall',d:'Desgaste puro: hazards, status e recuperação até o rival cair. Lento, mas muito forte contra treinadores de IA.',t:['Toxapex','Skarmory','Blissey','Clodsire','Gliscor','Clefable'],k:'Toxic, Spikes, Regenerator e muita cura.'}
+];
+const TIERS=[
+ ['S','#d9262c','Great Tusk,Kingambit,Gholdengo,Dragapult,Garganacl,Landorus-T,Iron Valiant,Roaring Moon'],
+ ['A','#f97316','Corviknight,Toxapex,Garchomp,Heatran,Clefable,Primarina,Meowscarada,Skeledirge,Dragonite,Glimmora,Rillaboom,Volcarona,Urshifu,Tapu Fini'],
+ ['B','#eab308','Excadrill,Ferrothorn,Weavile,Scizor,Gliscor,Clodsire,Dondozo,Annihilape,Ceruledge,Baxcalibur,Hydreigon,Tinkaton,Slowbro,Rotom-Wash,Tyranitar,Salamence,Zapdos,Latias,Greninja,Cinderace,Hatterene'],
+ ['C','#22c55e','Gengar,Lucario,Gyarados,Mamoswine,Togekiss,Blissey,Skarmory,Conkeldurr,Breloom,Metagross,Starmie,Mimikyu,Azumarill,Talonflame,Aegislash,Sylveon,Hippowdon,Krookodile,Kommo-o,Infernape,Swampert,Grimmsnarl,Reuniclus,Incineroar'],
+ ['Mega','#16171b','Mega Gengar,Mega Charizard Y,Mega Charizard X,Mega Metagross,Mega Salamence,Mega Scizor,Mega Garchomp,Mega Lucario,Mega Tyranitar,Mega Gyarados,Mega Blaziken,Mega Swampert,Mega Gardevoir,Mega Alakazam'],
+ ['Lendários','#5060e1','Mewtwo,Kyogre,Groudon,Rayquaza,Lugia,Ho-Oh,Dialga,Palkia,Giratina,Darkrai,Mew,Jirachi']
+];
+
+/* ---------- picker ---------- */
+let pf={q:'',t:'',s:'n'},pkTarget=null;
+function renderPk(){
+ const q=pf.q.toLowerCase();
+ let l=DEX.filter(p=>(!q||p.n.toLowerCase().includes(q))&&(!pf.t||p.t.includes(pf.t)));
+ l.sort(pf.s==='n'?(a,b)=>a.n.localeCompare(b.n):pf.s==='bst'?(a,b)=>bst(b)-bst(a):(a,b)=>b.s[+pf.s]-a.s[+pf.s]);
+ $('#pkl').innerHTML=l.map(p=>`<button class="pkr" data-pk="${esc(p.n)}">${tok(p,'sm')}<span><b>${esc(p.n)}</b><br>${p.t.map(chip).join('')}</span><span class="stl">${SN.map((n,i)=>`<span>${n}<b>${p.s[i]}</b></span>`).join('')}</span><span class="bst">${bst(p)}</span></button>`).join('')||'<p class="mut" style="padding:12px">Nenhum Pokémon com esse filtro.</p>';
+ $('#pkt').innerHTML=`<button aria-pressed="${!pf.t}" data-pt="" style="background:var(--pan)">Todos</button>`+T.map(t=>`<button aria-pressed="${pf.t===t}" data-pt="${t}" style="background:${TC[t]};color:${lite(TC[t])?'#15161a':'#fff'}">${TN[t]}</button>`).join('');
+}
+function openPk(i){pkTarget=i;$('#pk').hidden=false;renderPk();$('#pkq').focus()}
+function setSlot(i,p){const megaElse=p.mega&&S.team.some((s,k)=>k!==i&&P(s)&&P(s).mega);S.team[i]=mk(p);S.sel=i;commit();all();if(megaElse)toast('Atenção: só uma Mega pode megaevoluir por batalha.')}
+
+/* ---------- showdown ---------- */
+const cap=t=>t[0].toUpperCase()+t.slice(1);
+function exportSD(team){return team.filter(P).map(s=>{const p=P(s);const ev=s.ev.map((v,i)=>v?`${v} ${SD[i]}`:'').filter(Boolean).join(' / '),iv=s.iv.map((v,i)=>v!==31?`${v} ${SD[i]}`:'').filter(Boolean).join(' / ');return `${p.mega?p.base:p.n}${s.it?' @ '+s.it:''}\nAbility: ${s.ab}\n${S.lvl!==100?'Level: '+S.lvl+'\n':''}Tera Type: ${cap(s.te||p.t[0])}\n${ev?'EVs: '+ev+'\n':''}${s.na} Nature\n${iv?'IVs: '+iv+'\n':''}${s.mv.filter(Boolean).map(m=>'- '+m).join('\n')}`}).join('\n\n')}
+const AL={'landorus-therian':'landorus-t','landorus':'landorus-t','urshifu-single-strike':'urshifu','lycanroc-midday':'lycanroc','aegislash-shield':'aegislash','aegislash-blade':'aegislash','rotom-w':'rotom-wash'};
+function parseSD(txt){
+ const out=[],bad=[];
+ txt.replace(/\r/g,'').split(/\n\s*\n/).forEach(b=>{const L=b.split('\n').map(x=>x.trim()).filter(Boolean);if(!L.length)return;
+  let [left,item='']=L[0].split(' @ ');left=left.replace(/\((M|F)\)/g,'').trim();const m=left.match(/\(([^)]+)\)\s*$/);const sp=(m?m[1]:left).trim();item=item.trim();
+  const k=sp.toLowerCase();let p=DEX.find(d=>d.mega&&d.set.it===item&&d.base.toLowerCase()===k)||BY[k]||BY[AL[k]];
+  if(!p){bad.push(sp);return}
+  const s=mk(p);s.it=item;s.mv=[];s.ev=[0,0,0,0,0,0];
+  const ps=(l,arr)=>l.split(':')[1].split('/').forEach(x=>{const [v,n]=x.trim().split(' ');const i=SD.indexOf(n);if(i>=0)arr[i]=Math.max(0,Math.min(arr===s.iv?31:252,+v||0))});
+  L.slice(1).forEach(l=>{if(/^Ability:/i.test(l))s.ab=l.split(':')[1].trim();else if(/^Tera Type:/i.test(l)){const t=l.split(':')[1].trim().toLowerCase();if(T.includes(t))s.te=t}else if(/^EVs:/i.test(l))ps(l,s.ev);else if(/^IVs:/i.test(l))ps(l,s.iv);else if(/ Nature$/i.test(l)){const n=l.split(' ')[0];if(NAT[n])s.na=n}else if(l.startsWith('-'))s.mv.push(l.slice(1).trim().split(' / ')[0])});
+  while(s.mv.length<4)s.mv.push('');s.mv=s.mv.slice(0,4);out.push(s)});
+ return {out,bad};
+}
+function modal(title,note,text,btns){$('#mdT').textContent=title;$('#mdN').textContent=note;const tx=$('#mdTx');tx.value=text;tx.readOnly=!!btns.ro;$('#mdB').innerHTML=btns.list.map((b,i)=>`<button class="${i?'sb':'pri'}" data-mb="${i}">${b[0]}</button>`).join('');$('#mdB').onclick=e=>{const b=e.target.closest('[data-mb]');if(b)btns.list[+b.dataset.mb][1]()};$('#md').hidden=false;tx.focus()}
+const closeOv=()=>{$('#pk').hidden=true;$('#md').hidden=true};
+const copy=t=>{navigator.clipboard.writeText(t).then(()=>toast('Copiado!'),()=>{$('#mdTx').select();toast('Selecione o texto e use Ctrl+C.')})};
+
+/* ---------- builds view ---------- */
+function bset(p){const s=mk(p);const n=NAT[s.na];return `<div class="bc"><div class="sh">${tok(p,'sm')}<div class="si"><span class="nm">${esc(p.n)}</span><span>${p.t.map(chip).join('')}</span></div></div>
+ <div class="stl">${SN.map((n,i)=>`<span>${n}<b>${p.s[i]}</b></span>`).join('')}</div>
+ <dl><dt>Item</dt><dd class="ih" style="gap:5px">${ICON[s.it]?pix(s.it).replace('class="px"','class="px" style="width:20px;height:20px"'):''}${esc(s.it)}</dd><dt>Habilidade</dt><dd>${esc(s.ab)}</dd><dt>Natureza</dt><dd>${s.na} (${n[2]}) ${n[0]!==n[1]?'+'+SN[n[0]]+' −'+SN[n[1]]:''}</dd><dt>EVs</dt><dd>${s.ev.map((v,i)=>v?v+' '+SN[i]:'').filter(Boolean).join(' / ')}</dd><dt>Função</dt><dd>${roles(s,p).join(', ')||'Misto'}</dd></dl>
+ <div class="mvs">${s.mv.map(m=>{const o=M(m);return `<span class="mc" style="--c:${o&&o.c!=='T'?TC[mty(o,s.ab)]:'#8a8f9c'}">${esc(m)}</span>`}).join('')}</div>
+ <div class="row"><button class="pri" data-use="${esc(p.n)}">Usar no time</button><button class="sb" data-cp="${esc(p.n)}">Copiar</button></div></div>`}
+function renderBuilds(){const q=$('#bq').value.toLowerCase(),t=$('#bt').value,r=$('#br').value,m=$('#bm').value;
+ const l=DEX.filter(p=>(!q||(p.n+' '+p.set.mv.join(' ')+' '+p.set.it+' '+p.set.ab).toLowerCase().includes(q))&&(!t||p.t.includes(t))&&(!r||roles(mk(p),p).includes(r))&&(m===''||String(+p.mega)===m));
+ $('#bcnt').textContent=`${l.length} builds`;$('#bl').innerHTML=l.map(bset).join('')||'<p class="mut">Nenhuma build com esse filtro.</p>'}
+
+/* ---------- items view ---------- */
+/* pixel icons: o outline, b base, l light, s shadow, w white */
+const SH={
+ingot:['','','','....oooooo..','...olllllso.','..olbbbbbso.','.obbbbbbso..','.osssssso...','..oooooo...'],
+gem:['','....oooo....','...olllbo...','..ollbbbso..','.olbbbbbbso.','.obbbbbbbso.','..obbbbbso..','...obbbso...','....obso....','.....oo.....'],
+crystal:['.......oo...','......olso..','.....olbso..','....olbso...','...olbbso...','..olbbso....','..obbso.....','.obbso......','.osso.......','..oo........'],
+dust:['','','.....l......','...b..l..b..','..b.lbb.b...','....bbbb.s..','..bbsbbbb...','.bbbbssbbs..','..ssbbbss...'],
+block:['.oooooooooo.','.ollllllllo.','.olbbbbbbbo.','.obbbbbbbso.','.obbsbbbbso.','.obbbbbsbso.','.obbbbbbbso.','.obsbbbbbso.','.obbbbbbbso.','.ossssssssso','.oooooooooo.'],
+glass:['.oooooooooo.','.owl....lwo.','.ol.......o.','.o........o.','.o.....l..o.','.o....l...o.','.o...l....o.','.o........o.','.o.......so.','.oooooooooo.'],
+rod:['.........oo.','........olo.','.......olso.','......olso..','.....olso...','....olso....','...olso.....','..olso......','.olso.......','.oso........','..o.........'],
+ball:['','....oooo....','...obbbbo...','..owlbbbbo..','..olbbbbso..','..obbbbbso..','..obbbbsso..','...osssso...','....oooo....'],
+tear:['......o.....','.....obo....','.....olo....','....olbbo...','...olbbbso..','...obbbbso..','...obbbsso..','....osssso..','.....oooo...'],
+apple:['.....os.....','......s.....','...oo.ooo...','..obbobbbo..','.olwbbbbbso.','.olbbbbbbso.','.obbbbbbbso.','.obbbbbbsso.','..obbbbsso..','...oossoo...'],
+band:['','','...oooooo...','..obbbbbbo..','.obsooooslo.','.obo....obo.','.obo....obo.','.olsooooslo.','..obbbbbbo..','...oooooo...'],
+glasses:['','','','.ooo....ooo.','olwbo..olwbo','olbboooolbbo','obbso..obbso','.ooo....ooo.'],
+scarf:['','..oooooooo..','.obbbbbbbbo.','.olllllllso.','..oobbbsoo..','....obbo....','....obso....','...obbso....','...olbso....','....ooo.....'],
+hide:['','..oo....oo..','.obboooobbo.','.obbbbbbbbo.','..olbbbbbo..','..olbbbbso..','..obbbbbso..','.obbbsbbbso.','.obbo..obbo.','..oo....oo..'],
+scute:['','....oooo....','...obllbo...','..obllbbbo..','.obbbbbbbso.','.obbbsbbbso.','..obbbbbso..','...osssso...','....oooo....'],
+chest:['..ooo..ooo..','.obbbooobbbo','.obbbbbbbbbo','..obblbbbbo.','..obbbbbbso.','..obbbbbbso.','..obbbbbbso.','..obbsbbbso.','..oooooooo..'],
+boots:['','..ooo..ooo..','..obo..obo..','..olo..olo..','..obo..obo..','.olbo.olbo..','obbbooobbbo.','osssooossso.','oooo.oooo...'],
+helmet:['','...oooooo...','..olllbbbo..','.olbbbbbbso.','.obbbbbbbso.','.obbooooobso','.obo....obo.','.oo......oo.'],
+rock:['','','....oooo....','...ollbbo...','..olbbbbbo..','.olbbbsbbso.','.obbbbbbbso.','.obsbbbbsso.','..osssssso..','...oooooo...'],
+sac:['.....oo.....','....obbo....','....obbo....','...obbbbo...','..olbbbbbo..','..obbbbbbso.','..obbbbbbso.','...obsbbso..','....oooo....'],
+paper:['','..oooooooo..','..obbbbbbo..','..obssssbo..','..obbbbbbo..','..obsssbbo..','..obbbbbbo..','..obssssbo..','..obbbbbbo..','..oooooooo..'],
+eye:['','...oooooo...','..obbbbbbo..','.obbllllbbo.','.obloosslbo.','.oblooosbbo.','.obbllllbbo.','..obbbbbbo..','...oooooo...'],
+feather:['..........o.','.........olo','........olo.','.......olbo.','......olbo..','.....olbo...','....olbo....','...olbo.....','..obso......','.os.........','o...........'],
+blob:['','','....ooo.....','...olbbo....','..olbbbbo.o.','.olbbbbbbobo','.obbbsbbbbso','obbbbbbbbbso','osssssssssso','oooooooooooo'],
+string:['..........b.','.........b..','........l...','.......b....','......b.....','.....l......','....b.......','...b........','..l.........','.b..........'],
+carrot:['........ll..','.......oll..','......obbo..','.....obbo...','....olbo....','...olbo.....','..olbo......','.obso.......','.oo.........'],
+foot:['','.......oo...','......olbo..','.....obbbo..','....obbbo...','...obbbo....','..obbbo.....','.obbso......','.osso.......','..oo........'],
+shell:['','...ooooo....','..obbbbbo...','.obllloobo..','.oblobbobo..','.oblooobbo..','.obbbbbbbso.','..obbbbbso..','...ooooooo..'],
+shield:['.oooooooooo.','.obbbbbbbbo.','.obllbbbbso.','.oblbbbbbso.','.obbbbbbbso.','..obbbbbso..','..obbbbbso..','...obbbso...','....osso....','.....oo.....'],
+cart:['','','oooooooooooo','obbbbbbbbbbo','olbbbbbbbbso','obbbbbbbbbso','.osssssssso.','..oo....oo..','.obso..obso.','..oo....oo..'],
+bucket:['....oooo....','...o....o...','..o......o..','.oooooooooo.','.olbbbbbbso.','.olbbbbbbso.','..obbbbbso..','..obbbbbso..','...osssso...','...oooooo...'],
+balloon:['...oooooo...','..obbbbbbo..','.owlbbbbbso.','.olbbbbbbso.','.obbbbbbbso.','..obbbbbso..','...osssso...','.....oo.....','......o.....','.....o......','......o.....'],
+dice:['','.oooooooooo.','.obbbbbbbbo.','.obsbbbbsbo.','.obbbbbbbbo.','.obbbssbbbo.','.obbbbbbbbo.','.obsbbbbsbo.','.obbbbbbbbo.','.oooooooooo.'],
+amulet:['..o......o..','...o....o...','....o..o....','.....oo.....','....oooo....','...olbbbo...','...owbbso...','...obbbso...','....osso....','.....oo.....'],
+bell:['.....oo.....','....olbo....','...olbbbo...','...obbbbo...','..olbbbbso..','..obbbbbso..','.obbbbbbbso.','.oooooooooo.','.....oo.....'],
+umbrella:['....oooo....','..oobbbboo..','.obllbbbbbo.','obbbbbbbbbso','oosoosoosooo','.....os.....','.....os.....','.....os.....','...o.os.....','...ooso.....'],
+berry:['.....ss.....','....osso....','...oooooo...','..obbbbbbo..','.owlbbbbbso.','.olbbbbbbso.','.obbbbbbbso.','..obbbbsso..','...oooooo...']
+};
+const PAL={iron:'#d8d8d8,#ffffff,#9a9a9a',gold:'#f2c230,#fff2a0,#b88a10',leather:'#9a5a2c,#c27a45,#6a3a18',paper:'#f2f0e6,#ffffff,#9c9a8e'};
+const ICON={'Ghast Tear':'tear|#cfe8ea,#ffffff,#8fb3b8','Tinted Glass':'block|#3b2c4a,#7a5c95,#2a1f35','Golden Apple':'apple|gold','Ender Pearl':'ball|#1f6b5a,#4fd1b0,#0d3b31',Quartz:'crystal|#e9e2d8,#ffffff,#b9ad9c','Lapis Lazuli':'gem|#2650c4,#5c86ff,#173282',Redstone:'dust|#c41a12,#ff4a3a,#7a0d08','Muscle Band':'band|#d9a03a,#f6cf73,#9b6a18','Blaze Rod':'rod|#f0b020,#fff07a,#b06a00','Gold Ingot':'ingot|gold','Wise Glasses':'glasses|#9fd3ff,#e8f6ff,#5c9ccc',Wool:'block|#ececec,#ffffff,#bdbdbd',Diamond:'gem|#4fe0d6,#c9fff9,#1f9c94','Silk Scarf':'scarf|#f2f2f2,#ffffff,#bdbdbd','Blaze Powder':'dust|#f0a020,#ffe066,#b05a00',Leather:'hide|leather',Protector:'shield|#6b6f7a,#a7adb8,#45484f','Armadillo Scute':'scute|#b5776a,#d9a296,#7d4b40','Leather Chestplate':'chest|leather',Obsidian:'block|#2a1b3d,#4b3570,#140c20','Leather Boots':'boots|leather','Iron Ingot':'ingot|iron','Hard Stone':'rock|#8a8a8a,#b5b5b5,#5a5a5a','Turtle Scute':'scute|#4c9a3a,#7fd06a,#2c6020','Golden Helmet':'helmet|gold','Amethyst Shard':'crystal|#9a5cd6,#d6aaff,#5f2f96',Everstone:'rock|#c8c2b4,#ece8de,#8f897c','Glow Ink Sac':'sac|#2fb5a0,#8ff5e0,#16705f','Clay Ball':'ball|#a3a9b8,#d0d5df,#6f7584',Paper:'paper|paper',Gunpowder:'dust|#6a6a6a,#9a9a9a,#3a3a3a','Fermented Spider Eye':'eye|#b5485f,#e7a0b0,#6a1f2f',Feather:'feather|#f2f2f2,#ffffff,#b0b0b0','Ink Sac':'sac|#2a2a3a,#5a5a75,#111118','Black Sludge':'blob|#4a2a5a,#7d4f94,#26132f','Phantom Membrane':'hide|#c7c0a8,#ece6d0,#8a8370',String:'string|#f2f2f2,#ffffff,#bdbdbd','Black Belt':'band|#2a2a2a,#5a5a5a,#111111','Slime Ball':'ball|#6ac94a,#b6f59a,#3a8a25','Golden Carrot':'carrot|gold','Rabbit Foot':'foot|#c9a27a,#ead2b5,#8a6a48','Iron Ball':'ball|#7a7f88,#b5bac4,#4a4e55','Dripstone Block':'block|#8a6a50,#b08c70,#5e4532','Red Dye':'tear|#c41a1a,#ff6060,#7a0d0d','Rabbit Hide':'hide|#b58a5e,#d9b48a,#7d5a38','Nautilus Shell':'shell|#e9dcc8,#ffffff,#b09a7a','Prismarine Shard':'crystal|#5fb8a8,#a8f0e0,#2f7a6c','Block of Iron':'block|iron',Shield:'shield|#8a6a40,#b8955f,#5a4325','Glowstone Dust':'dust|#f2d060,#fff6b0,#b08a20',Sugar:'dust|#f2f2f2,#ffffff,#bdbdbd',Minecart:'cart|#7a7f88,#b5bac4,#4a4e55','Iron Trapdoor':'block|#b8b8b8,#e0e0e0,#7a7a7a','Bone Meal':'dust|#ecebe0,#ffffff,#b9b7a8',Bucket:'bucket|iron',Flint:'rock|#3a3a3a,#6a6a6a,#1a1a1a',Glass:'glass|#cfeeff,#ffffff,#8fbcd6','Normal Gem':'gem|#c9c9c0,#f2f2ea,#8f8f86',
+Leftovers:'apple|#c9302c,#ff7a6a,#7a1410','Life Orb':'ball|#9a2c5a,#ff8ab4,#50102a','Choice Band':'band|#d93030,#ff8080,#8a1515','Choice Specs':'glasses|#4a6cd9,#b0c4ff,#2a3f8a','Choice Scarf':'scarf|#3aa0e8,#a8dcff,#1f5f8f','Focus Sash':'scarf|#e04a4a,#ff9a9a,#8a1f1f','Assault Vest':'chest|#c9302c,#ff7a6a,#7a1410','Heavy-Duty Boots':'boots|#3a3a3a,#7a7a7a,#1a1a1a','Rocky Helmet':'helmet|#8a6a50,#b08c70,#5e4532',Eviolite:'gem|#d070e0,#ffc0ff,#7a2f8a','Light Clay':'ball|#c9c2b0,#ece6d6,#8a8370','Weakness Policy':'paper|#f2f0e6,#ffffff,#c41a1a','Toxic Orb':'ball|#8a3cb5,#d79aff,#4a1670','Flame Orb':'ball|#e05a1a,#ffb070,#8a2a05','Air Balloon':'balloon|#e03a3a,#ff9a9a,#8a1515','Expert Belt':'band|#3a3a3a,#c9a040,#1a1a1a','Covert Cloak':'scarf|#5a6a8a,#9aaac9,#323d52','Loaded Dice':'dice|#f2f2f2,#ffffff,#3a3a3a','Damp Rock':'rock|#3a7ad9,#9ac4ff,#1f4a8a','Heat Rock':'rock|#d9502a,#ffa070,#8a2a10','Smooth Rock':'rock|#c9a86a,#efd9a8,#8a703a','Icy Rock':'rock|#8ad9ef,#e0f8ff,#4a9ab5','Red Card':'paper|#d92a2a,#ff7a7a,#ffffff','Clear Amulet':'amulet|#bfe9ff,#ffffff,#7ab5d6','Protective Pads':'hide|#e0a050,#ffd090,#9a6020','Safety Goggles':'glasses|#4ac96a,#b0ffc0,#2a7a3a','Shell Bell':'bell|#e9dcc8,#ffffff,#b09a7a','Scope Lens':'ball|#5ab8f0,#d0f0ff,#2a6a9a','Binding Band':'band|#7a5ac9,#b8a0ff,#3d2a7a','Ability Shield':'shield|#d9b030,#fff0a0,#8a6a10','Punching Glove':'ball|#d92a2a,#ff8080,#7a1010','Room Service':'bell|#d9b030,#fff0a0,#8a6a10','Blunder Policy':'paper|paper','Terrain Extender':'rock|#6a9a3a,#a8d97a,#3a5a1f','Utility Umbrella':'umbrella|#e0a020,#ffe080,#8a5a00','Booster Energy':'ball|#30c9a0,#a0ffe0,#157a5f','Sitrus Berry':'berry|#f0c020,#fff090,#a07a00','Lum Berry':'berry|#5ac94a,#b0ff9a,#2a7a1f'};
+const dark=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*.45).toString(16).padStart(2,'0')).join('');
+const IMGD={/*@@DATA@@*/};const SRC=p=>IMGD[p]||p;
+const PXC={};
+/* original textures, extracted from the Minecraft 1.21.1 and Cobblemon 1.7.1 jars */
+const IMG={'Gold Ingot':'gold_ingot.png','Block of Iron':'iron_block.png','Turtle Scute':'turtle_scute.png','Wool':'white_wool.png','Rabbit Hide':'rabbit_hide.png','String':'string.png','Sugar':'sugar.png','Rabbit Foot':'rabbit_foot.png','Blaze Rod':'blaze_rod.png','Ender Pearl':'ender_pearl.png','Tinted Glass':'tinted_glass.png','Slime Ball':'slime_ball.png','Phantom Membrane':'phantom_membrane.png','Flint':'flint.png','Bucket':'bucket.png','Obsidian':'obsidian.png','Leather Chestplate':'leather_chestplate.png','Glass':'glass.png','Ghast Tear':'ghast_tear.png','Ink Sac':'ink_sac.png','Iron Ingot':'iron_ingot.png','Feather':'feather.png','Leather Boots':'leather_boots.png','Leather':'leather.png','Redstone':'redstone.png','Golden Carrot':'golden_carrot.png','Blaze Powder':'blaze_powder.png','Glowstone Dust':'glowstone_dust.png','Lapis Lazuli':'lapis_lazuli.png','Prismarine Shard':'prismarine_shard.png','Quartz':'quartz.png','Iron Trapdoor':'iron_trapdoor.png','Clay Ball':'clay_ball.png','Glow Ink Sac':'glow_ink_sac.png','Minecart':'minecart.png','Diamond':'diamond.png','Paper':'paper.png','Golden Helmet':'golden_helmet.png','Nautilus Shell':'nautilus_shell.png','Dripstone Block':'dripstone_block.png','Golden Apple':'golden_apple.png','Amethyst Shard':'amethyst_shard.png','Fermented Spider Eye':'fermented_spider_eye.png','Gunpowder':'gunpowder.png','Armadillo Scute':'armadillo_scute.png','Bone Meal':'bone_meal.png','Red Dye':'red_dye.png','Choice Specs':'cm_choice_specs.png','Muscle Band':'cm_muscle_band.png','Heat Rock':'cm_heat_rock.png','Air Balloon':'cm_air_balloon.png','Black Belt':'cm_black_belt.png','Safety Goggles':'cm_safety_goggles.png','Sitrus Berry':'cm_sitrus_berry.png','Eviolite':'cm_eviolite.png','Utility Umbrella':'cm_utility_umbrella.png','Room Service':'cm_room_service.png','Normal Gem':'cm_normal_gem.png','Lum Berry':'cm_lum_berry.png','Silk Scarf':'cm_silk_scarf.png','Focus Sash':'cm_focus_sash.png','Binding Band':'cm_binding_band.png','Light Clay':'cm_light_clay.png','Rocky Helmet':'cm_rocky_helmet.png','Punching Glove':'cm_punching_glove.png','Life Orb':'cm_life_orb.png','Toxic Orb':'cm_toxic_orb.png','Loaded Dice':'cm_loaded_dice.png','Scope Lens':'cm_scope_lens.png','Choice Band':'cm_choice_band.png','Weakness Policy':'cm_weakness_policy.png','Flame Orb':'cm_flame_orb.png','Clear Amulet':'cm_clear_amulet.png','Everstone':'cm_everstone.png','Protector':'cm_protector.png','Choice Scarf':'cm_choice_scarf.png','Icy Rock':'cm_icy_rock.png','Ability Shield':'cm_ability_shield.png','Leftovers':'cm_leftovers.png','Heavy-Duty Boots':'cm_heavy_duty_boots.png','Red Card':'cm_red_card.png','Damp Rock':'cm_damp_rock.png','Shell Bell':'cm_shell_bell.png','Hard Stone':'cm_hard_stone.png','Smooth Rock':'cm_smooth_rock.png','Terrain Extender':'cm_terrain_extender.png','Wise Glasses':'cm_wise_glasses.png','Assault Vest':'cm_assault_vest.png','Covert Cloak':'cm_covert_cloak.png','Black Sludge':'cm_black_sludge.png','Expert Belt':'cm_expert_belt.png','Protective Pads':'cm_protective_pads.png','Blunder Policy':'cm_blunder_policy.png','Iron Ball':'cm_iron_ball.png'};
+const pix=n=>{if(PXC[n])return PXC[n];if(IMG[n])return PXC[n]=`<img class="px${/^Leather /.test(n)?' lth':''}" src="${SRC('img/'+IMG[n])}" alt="" loading="lazy">`;const [sh,pl]=(ICON[n]||'block|#9a9a9a,#c9c9c9,#6a6a6a').split('|');const [b,l,s]=(PAL[pl]||pl).split(',');const C={o:dark(s),b,l,s,w:'#ffffff'};let r='';(SH[sh]||SH.block).forEach((row,y)=>{for(let x=0;x<12;x++){const c=C[row[x]];if(c)r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/>`}});return PXC[n]=`<svg class="px" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`};
+function grid(r){const cells=[];r.forEach(x=>{for(let k=0;k<x.q;k++)cells.push(x.i)});const pad=cells.concat(Array(Math.max(0,9-cells.length)).fill(''));return `<div class="grid3" role="img" aria-label="Grade de craft: ${esc(r.map(x=>x.i+' '+x.q).join(', '))}">${pad.slice(0,9).map(c=>`<span${c?` title="${esc(c)}"`:''}>${c?pix(c):''}</span>`).join('')}</div>`}
+function renderItems(){const q=$('#iq').value.toLowerCase(),c=$('#ic').value;
+ const l=ING.filter(i=>(!c||i.c===c)&&(!q||(i.n+' '+i.e+' '+i.r.map(x=>x.i).join(' ')).toLowerCase().includes(q)));
+ const uses=n=>DEX.filter(p=>p.set.it===n).map(p=>p.n);
+ $('#il').innerHTML=l.map(i=>{const u=uses(i.n);return `<div class="ic"><h3 class="ih">${pix(i.n)}${esc(i.n)}</h3><span class="cat" style="background:${ICOL[i.c]};color:#fff">${esc(i.c)}</span><p>${esc(i.e)}</p>
+ ${i.r.length?`<div class="craft">${grid(i.r)}<span class="arrow">→</span><span class="out" title="${esc(i.n)}">${pix(i.n)}<b>1</b></span></div><ul class="ingl">${i.r.map(x=>`<li>${pix(x.i)}<span>${esc(x.i)}${esc(x.x)}</span><b>×${x.q}</b></li>`).join('')}</ul>`:`<p class="ing"><b>Sem receita de craft.</b></p>`}
+ ${i.o?`<p class="ing">${esc(i.o)}</p>`:''}${u.length?`<p class="ing"><b>Nas builds de:</b> ${u.slice(0,8).map(esc).join(', ')}${u.length>8?` e mais ${u.length-8}`:''}</p>`:''}</div>`}).join('')||'<p class="mut">Nenhum item encontrado.</p>'}
+
+/* ---------- meta view ---------- */
+function renderMeta(){
+ $('#tiers').innerHTML=TIERS.map(([n,c,l])=>`<div class="tier"><b style="background:${c}">${n}</b><div>${l.split(',').map(x=>BY[x.toLowerCase()]).filter(Boolean).map(p=>`<button class="tm" data-bd="${esc(p.n)}">${tok(p,'sm')}<span>${esc(p.n)}</span></button>`).join('')}</div></div>`).join('');
+ $('#arch').innerHTML=ARCH.map((a,i)=>`<div class="pan"><h3>${esc(a.n)}</h3><div class="mini">${a.t.map(n=>BY[n.toLowerCase()]).map(p=>tok(p,'xs')).join('')}</div><p>${esc(a.d)}</p><p class="mut"><b>Chave:</b> ${esc(a.k)}</p><p class="mut">${a.t.map(esc).join(' · ')}</p><button class="pri" data-arch="${i}">Carregar no montador</button></div>`).join('');
+}
+
+/* ---------- routing ---------- */
+const VIEWS=['montar','builds','itens','meta'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'montar';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('#ctl').style.display=v==='montar'?'':'none';$('#dial').parentElement.style.display=v==='montar'?'':'none'}
+
+/* ---------- events ---------- */
+$('#slots').addEventListener('click',e=>{const rm=e.target.closest('[data-rm]');if(rm){e.stopPropagation();S.team[+rm.dataset.rm]=null;commit();all();return}const sl=e.target.closest('[data-slot]');if(!sl)return;S.sel=+sl.dataset.slot;renderSlots();renderEd();if(!P(S.team[S.sel]))openPk(S.sel);else if(innerWidth<1000)$('#ed').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('#slots').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.slot[data-slot]')){e.preventDefault();e.target.click()}});
+$('#ed').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='pick')openPk(S.sel);if(a==='rec'){const p=P(S.team[S.sel]);if(p){S.team[S.sel]=mk(p);commit();all();toast('Build recomendada aplicada.')}}});
+$('#ed').addEventListener('input',e=>{const el=e.target,f=el.dataset.f,s=S.team[S.sel];if(!f||!s)return;const i=+el.dataset.i;
+ if(f==='mv'){s.mv[i]=el.value.trim();$('#mi'+i).innerHTML=minfo(s.mv[i],s.ab)}
+ else if(f==='ev'){let v=Math.max(0,Math.min(252,Math.round((+el.value||0)/4)*4));const other=s.ev.reduce((a,b,k)=>k===i?a:a+b,0);v=Math.min(v,510-other);s.ev[i]=v;$('#evr'+i).value=v;if(el.id!=='evn'+i||String(v)!==el.value)$('#evn'+i).value=v;updStats()}
+ else if(f==='iv'){s.iv[i]=Math.max(0,Math.min(31,Math.round(+el.value||0)));updStats()}
+ else{s[f]=el.value;if(f==='na'){renderEd();return}if(f==='ab')[0,1,2,3].forEach(k=>$('#mi'+k).innerHTML=minfo(s.mv[k],s.ab));updStats()}
+ renderSlots();renderAna()});
+$('#ed').addEventListener('change',()=>commit());
+$('#sug').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const p=BY[b.dataset.add.toLowerCase()];let i=S.team.findIndex(s=>!P(s));if(i<0)i=S.sel;setSlot(i,p)});
+$('#pkl').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;const p=BY[b.dataset.pk.toLowerCase()];closeOv();setSlot(pkTarget??S.sel,p);if(!location.hash.includes('montar')&&location.hash)location.hash='montar'});
+$('#pkt').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(!b)return;pf.t=b.dataset.pt;renderPk()});
+$('#pkq').addEventListener('input',e=>{pf.q=e.target.value;renderPk()});
+$('#pks').addEventListener('change',e=>{pf.s=e.target.value;renderPk()});
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))closeOv()}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv();const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);if(!typing&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo(e.shiftKey?1:-1)}if(!typing&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();undo(1)}});
+$('#bUndo').onclick=()=>undo(-1);$('#bRedo').onclick=()=>undo(1);
+$('#tname').addEventListener('input',e=>{S.name=e.target.value});$('#tname').addEventListener('change',commit);
+$('#lvl').addEventListener('change',e=>{S.lvl=+e.target.value;commit();renderEd();renderAna()});
+ARCH.forEach((a,i)=>$('#pre').insertAdjacentHTML('beforeend',`<option value="${i}">${esc(a.n)}</option>`));
+const loadArch=i=>{const a=ARCH[i];S.name=a.n;S.team=a.t.map(n=>mk(BY[n.toLowerCase()]));S.sel=0;commit();all()};
+$('#pre').addEventListener('change',e=>{if(e.target.value!==''){loadArch(+e.target.value);toast('Time “'+ARCH[+e.target.value].n+'” carregado. Desfazer volta ao anterior.')}e.target.value=''});
+let saved=LS.get('cvtb-saved',[]);if(!Array.isArray(saved))saved=[];
+function renderSaved(){$('#saved').innerHTML=`<option value="">${saved.length?saved.length+' salvo(s)…':'Nenhum salvo'}</option>`+saved.map((s,i)=>`<option value="${i}">${esc(s.name)}</option>`).join('')+(saved.length?'<option value="del">Excluir o time atual dos salvos</option>':'')}
+$('#saved').addEventListener('change',e=>{const v=e.target.value;if(v==='del'){const n=saved.length;saved=saved.filter(s=>s.name!==(S.name||'Meu time'));LS.set('cvtb-saved',saved);toast(n>saved.length?'Removido dos salvos.':'O time atual não está nos salvos.')}else if(v!==''){load(saved[+v]);S.sel=0;commit();all();toast('Time carregado.')}renderSaved()});
+$('#bSave').onclick=()=>{const name=S.name.trim()||'Meu time';S.name=name;const o={name,lvl:S.lvl,team:S.team};const i=saved.findIndex(s=>s.name===name);if(i>=0)saved[i]=o;else saved.push(o);LS.set('cvtb-saved',saved);renderSaved();renderTop();commit();toast('“'+name+'” salvo neste navegador.')};
+$('#bNew').onclick=()=>{S.name='Novo time';S.team=[null,null,null,null,null,null];S.sel=0;commit();all();toast('Time limpo. Desfazer recupera o anterior.')};
+$('#bExp').onclick=()=>{const t=exportSD(S.team);modal('Exportar time','Formato Pokémon Showdown. Cole no simulador para testar ou guarde para remontar no Cobblemon.',t||'O time está vazio.',{ro:1,list:[['Copiar',()=>copy($('#mdTx').value)],['Fechar',closeOv]]})};
+$('#bImp').onclick=()=>modal('Importar time','Cole um time no formato Showdown. Pokémon fora da lista do site são ignorados.','',{list:[['Importar',()=>{const r=parseSD($('#mdTx').value);if(!r.out.length){toast(r.bad.length?'Nenhum Pokémon reconhecido: '+r.bad.join(', '):'Cole um time primeiro.');return}S.team=[0,1,2,3,4,5].map(i=>r.out[i]||null);S.sel=0;commit();all();closeOv();toast(`${Math.min(6,r.out.length)} importado(s)${r.bad.length?'. Ignorados: '+r.bad.join(', '):''}.`)}],['Cancelar',closeOv]]});
+$('#bt').innerHTML='<option value="">Todos os tipos</option>'+T.map(t=>`<option value="${t}">${TN[t]}</option>`).join('');
+['#bq','#bt','#br','#bm'].forEach(s=>$(s).addEventListener('input',renderBuilds));
+$('#bl').addEventListener('click',e=>{const u=e.target.closest('[data-use]'),c=e.target.closest('[data-cp]');if(u){const p=BY[u.dataset.use.toLowerCase()];let i=S.team.findIndex(s=>!P(s));if(i<0)i=S.sel;setSlot(i,p);location.hash='montar';toast(p.n+' adicionado ao espaço '+(i+1)+'.')}if(c){const t=exportSD([mk(BY[c.dataset.cp.toLowerCase()])]);navigator.clipboard.writeText(t).then(()=>toast('Build copiada no formato Showdown.'),()=>modal('Copiar build','Selecione e copie.',t,{ro:1,list:[['Fechar',closeOv]]}))}});
+$('#ic').innerHTML+=Object.keys(ICOL).map(c=>`<option>${c}</option>`).join('');
+['#iq','#ic'].forEach(s=>$(s).addEventListener('input',renderItems));
+$('#tiers').addEventListener('click',e=>{const b=e.target.closest('[data-bd]');if(!b)return;$('#bq').value=b.dataset.bd;$('#bt').value='';$('#br').value='';$('#bm').value='';location.hash='builds';renderBuilds()});
+$('#arch').addEventListener('click',e=>{const b=e.target.closest('[data-arch]');if(!b)return;loadArch(+b.dataset.arch);location.hash='montar';toast('Time carregado. Desfazer volta ao anterior.')});
+$('#dlI').innerHTML=IT.map(i=>`<option value="${esc(i)}">`).join('');
+$('#dlM').innerHTML=Object.values(MV).map(m=>`<option value="${esc(m.n)}">`).join('');
+addEventListener('hashchange',route);
+
+/* boot */
+const cur=LS.get('cvtb-cur',null);
+if(cur&&Array.isArray(cur.team)&&cur.team.some(s=>P(s)))load(cur);else{S.name=ARCH[0].n;S.team=ARCH[0].t.map(n=>mk(BY[n.toLowerCase()]))}
+H=[snap()];hi=0;
+renderSaved();renderBuilds();renderItems();renderMeta();all();route();
+}
+</script>
+</body>
+</html>
