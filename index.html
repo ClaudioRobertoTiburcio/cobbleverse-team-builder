@@ -328,7 +328,7 @@ button{cursor:pointer}
 <section id="v-dex" class="band" hidden><div class="in">
  <h2>Pokédex</h2>
  <p class="note">Os 1025 Pokémon com os dados do próprio Cobblemon: onde nascem, raridade, nível, evoluções, habilidades e golpes por nível. Dados do Cobblemon 1.8.4 com os datapacks do Cobbleverse 1.8.1 (spawns de Hoenn, Johto e Sinnoh incluídos). Clique num Pokémon para ver tudo.</p>
- <div class="bar2"><input id="dq" type="search" placeholder="Buscar por nome ou número…" aria-label="Buscar na Pokédex"><select id="dt2" aria-label="Tipo"></select><select id="dg" aria-label="Geração"></select><select id="ds" aria-label="Ordenar"><option value="n">Número</option><option value="nm">Nome</option><option value="bst">Total de status</option><option value="5">Velocidade</option><option value="1">Ataque</option><option value="3">Atq. Especial</option><option value="0">PS</option></select><label class="ck"><input type="checkbox" id="di" checked> Só os que existem no Cobblemon</label><label class="ck"><input type="checkbox" id="dsp"> Só com spawn natural</label></div>
+ <div class="bar2"><input id="dq" type="search" placeholder="Buscar por nome ou número…" aria-label="Buscar na Pokédex"><select id="dt2" aria-label="Tipo"></select><select id="dg" aria-label="Geração"></select><select id="ds" aria-label="Ordenar"><option value="n">Número</option><option value="nm">Nome</option><option value="bst">Total de status</option><option value="5">Velocidade</option><option value="1">Ataque</option><option value="3">Atq. Especial</option><option value="0">PS</option></select><label class="ck"><input type="checkbox" id="di" checked> Só os disponíveis no Cobbleverse</label><label class="ck"><input type="checkbox" id="dsp"> Só com spawn natural</label></div>
  <p class="mut" id="dcnt">Carregando a Pokédex…</p>
  <div class="dexg" id="dxl"></div>
 </div></section>
@@ -918,7 +918,7 @@ function openDx(id){const d=PDI[id];if(!d)return;
  const chain=chainHtml(r,d.id,0);
  $('#dxT').textContent=`${num(d.n)} ${d.nm}`;
  $('#dxB').innerHTML=`<div class="dxg"><div>
-  <div class="dxh"><img src="${dsp(d)}" alt="${esc(d.nm)}"><div class="si"><span class="nm">${esc(d.nm)}</span><span>${d.t.map(chip).join('')}</span><span>${d.i?'<span class="bdg ok">Existe no Cobblemon</span>':'<span class="bdg no">Ainda sem modelo no Cobblemon</span>'}${d.lb.map(l=>`<span class="bdg">${LBL[l]||esc(l)}</span>`).join('')}<span class="bdg">Gen ${d.g} · ${GEN[d.g]||''}</span></span></div></div>
+  <div class="dxh"><img src="${dsp(d)}" alt="${esc(d.nm)}"><div class="si"><span class="nm">${esc(d.nm)}</span><span>${d.t.map(chip).join('')}</span><span>${d.i?'<span class="bdg ok">Disponível no Cobbleverse</span>':'<span class="bdg no">Ainda não está no Cobbleverse</span>'}${d.lb.map(l=>`<span class="bdg">${LBL[l]||esc(l)}</span>`).join('')}<span class="bdg">Gen ${d.g} · ${GEN[d.g]||''}</span></span></div></div>
   ${d.d?`<p>${esc(d.d)}</p>`:''}
   <h4>Status base · total ${bst(d)}</h4>
   ${SN.map((n,i)=>{const v=d.s[i];return `<div class="sbr"><span>${n}</span><b>${v}</b><span class="bar"><i style="width:${Math.min(100,v/200*100)}%;background:${v<60?'#dc2626':v<90?'#f59e0b':v<110?'#22c55e':'#14b8a6'}"></i></span></div>`}).join('')}
@@ -929,7 +929,7 @@ function openDx(id){const d=PDI[id];if(!d)return;
   <div class="dxa"><button class="pri" data-dxadd="${esc(d.id)}">Adicionar ao time</button>${hasB?`<button class="sb" data-bd="${esc(bp.n)}">Ver build competitiva</button>`:''}</div>
  </div><div>
   <h4>Evolução</h4>${chain}
-  <h4>Onde encontrar no Cobblemon</h4>
+  <h4>Onde encontrar no Cobbleverse</h4>
   ${spn.length?`<div class="scroll"><table class="tbl stack"><thead><tr><th>Raridade</th><th>Nível</th><th>Local</th><th>Biomas</th><th>Condições</th></tr></thead><tbody>${spn.map(s=>`<tr><td>${esc(s.b)}</td><td class="n">${esc(s.l)}</td><td>${esc(s.p)}</td><td>${s.bi.map(esc).join(', ')||'—'}</td><td>${s.x.map(esc).join(', ')||'—'}</td></tr>`).join('')}</tbody></table></div>`:`<p class="mut">${d.pr?'Não nasce na natureza: evolua '+esc(PDI[d.pr.f]?.nm||d.pr.f)+' ('+esc(d.pr.how)+').':d.i?'Sem spawn natural: obtido por evento, troca, item ou estrutura.':'Ainda não está no jogo.'}</p>`}
   <h4>Golpes por nível</h4>
   ${d.lv.length?`<div class="mvt"><table class="tbl"><thead><tr><th>Nv.</th><th>Golpe</th><th>Tipo</th></tr></thead><tbody>${d.lv.map(([l,pt,en])=>{const o=M(en);return `<tr><td class="n">${l?l:'Evol.'}</td><td>${esc(pt)}${pt!==en?` <span class="mut">${esc(en)}</span>`:''}</td><td>${o?chip(o.t)+' <span class="mut">'+(o.c==='P'?'Físico':o.c==='S'?'Especial':'Status')+'</span>':''}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">Sem lista de golpes.</p>'}
