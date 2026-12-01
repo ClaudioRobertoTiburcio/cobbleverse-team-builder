@@ -270,7 +270,8 @@ button{cursor:pointer}
 @media(prefers-reduced-motion:no-preference){.slot{transition:transform .15s,border-color .15s}.slot:hover{transform:translateY(-2px)}}
 
 /* ---------- Onde encontrar e origem dos golpes ---------- */
-.mc .mo{font-size:11px;margin-left:6px;opacity:.85;font-weight:600}
+.mc:has(.mo){display:flex;align-items:center;gap:4px}.mc .mn{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mc .mo{flex:none;margin-left:auto;font-size:11px;opacity:.85;font-weight:600}  /* o selo nunca é cortado; o nome do golpe encolhe */
 .mc .mo.no{color:var(--bad);opacity:1}
 .dxo details{margin:6px 0}.dxo summary{cursor:pointer;font-weight:600;color:var(--hi)}
 </style>
@@ -814,7 +815,7 @@ const copy=t=>{navigator.clipboard.writeText(t).then(()=>toast('Copiado!'),()=>{
 function bset(p){const s=mk(p);const n=NAT[s.na];return `<div class="bc"><div class="sh">${tok(p,'sm')}<div class="si"><span class="nm">${esc(p.n)}</span><span>${p.t.map(chip).join('')}</span><span>${SRCL[p.src||'c']}</span></div></div>
  <div class="stl">${SN.map((n,i)=>`<span>${n}<b>${p.s[i]}</b></span>`).join('')}</div>
  <dl><dt>Item</dt><dd class="ih" style="gap:5px">${ICON[s.it]?pix(s.it).replace('class="px"','class="px" style="width:20px;height:20px"'):''}${esc(s.it)}</dd><dt>Habilidade</dt><dd>${esc(s.ab)}</dd><dt>Natureza</dt><dd>${s.na} (${n[2]}) ${n[0]!==n[1]?'+'+SN[n[0]]+' −'+SN[n[1]]:''}</dd><dt>EVs</dt><dd>${s.ev.map((v,i)=>v?v+' '+SN[i]:'').filter(Boolean).join(' / ')}</dd>${s.iv.some(v=>v!==31)?`<dt>IVs</dt><dd>${s.iv.map((v,i)=>v!==31?v+' '+SN[i]:'').filter(Boolean).join(', ')}, 31 no resto</dd>`:''}<dt>Função</dt><dd>${esc(p.role||roles(s,p).join(', ')||'Misto')}</dd></dl>
- <div class="mvs">${s.mv.map(m=>{const o=M(m);return `<span class="mc" style="--c:${o&&o.c!=='T'?TC[mty(o,s.ab)]:'#8a8f9c'}">${esc(m)}${morig(p,m)}</span>`}).join('')}</div>${s.mv.filter(Boolean).length<4?'<p class="note" style="margin:0">No Cobblemon ele só aprende '+s.mv.filter(Boolean).length+' golpe(s) desse tipo; não existe opção melhor para completar.</p>':''}
+ <div class="mvs">${s.mv.map(m=>{const o=M(m);return `<span class="mc" style="--c:${o&&o.c!=='T'?TC[mty(o,s.ab)]:'#8a8f9c'}"><span class="mn">${esc(m)}</span>${morig(p,m)}</span>`}).join('')}</div>${s.mv.filter(Boolean).length<4?'<p class="note" style="margin:0">No Cobblemon ele só aprende '+s.mv.filter(Boolean).length+' golpe(s) desse tipo; não existe opção melhor para completar.</p>':''}
  <div class="row"><button class="pri" data-use="${esc(p.n)}">Usar no time</button><button class="sb" data-cp="${esc(p.n)}">Copiar</button></div></div>`}
 let bShown=60;
 const SRCL={c:'<span class="bdg ok">Set do site</span>',f:'<span class="bdg ok">Smogon · Battle Factory</span>',r:'<span class="bdg ok">Showdown · Random Battle</span>',a:'<span class="bdg">Gerada pelo movepool</span>'};
