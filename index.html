@@ -189,6 +189,58 @@ button{cursor:pointer}
 .tier>div{display:flex;flex-wrap:wrap;gap:10px;padding:12px}
 .tm{display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;background:none;border:0;padding:4px;border-radius:8px;font-size:13px;text-align:center}
 .tm:hover{background:var(--pan)}
+.dexg{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.dc{background:var(--pan2);border:1px solid var(--line);border-radius:12px;padding:6px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;content-visibility:auto;contain-intrinsic-size:auto 176px}
+.dc img{width:96px;height:96px;image-rendering:pixelated}
+.dc small{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.dc b{font:700 16px/1.1 "Pixelify Sans",sans-serif}
+.dc.ni{opacity:.55}
+.dc:hover{border-color:var(--hi)}
+.ck{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
+.bar2 .ck input{flex:none;width:20px;height:20px;min-height:0;padding:0;accent-color:var(--hi)}
+.sheet.wide{width:min(1100px,100%)}
+.dxg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px}
+.dxg h4{font:700 18px/1.1 "Pixelify Sans",sans-serif;margin:18px 0 8px}
+.dxh{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.dxh img{width:140px;height:140px;image-rendering:pixelated;background:var(--pan);border-radius:14px}
+.dxh .nm{font-size:30px}
+.bdg{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:5px;background:var(--pan);margin:2px 4px 2px 0}
+.bdg.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.bdg.no{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.sbr{display:grid;grid-template-columns:3.4em 2.4em minmax(0,1fr);gap:8px;align-items:center;font-size:14px;margin-bottom:4px}
+.sbr b{text-align:right;font-variant-numeric:tabular-nums}
+.wk{display:flex;flex-wrap:wrap;gap:2px 0;align-items:center;margin-bottom:6px;font-size:14px}
+.wk b{width:7em;flex:none}
+.evr,.evr2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.evk{display:flex;flex-direction:column;gap:8px}
+.evh{font-size:13px;color:var(--mut);max-width:11em}
+.ev{display:flex;flex-direction:column;align-items:center;background:var(--pan);border:2px solid transparent;border-radius:10px;padding:4px 8px;font-size:13px;min-width:84px}
+.ev.on{border-color:var(--hi)}
+.ev img{width:64px;height:64px;image-rendering:pixelated}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{padding:6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{color:var(--mut);font-weight:600;font-size:13px;position:sticky;top:0;background:var(--bg)}
+.tbl td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.mvt{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.rx{display:block;image-rendering:pixelated;object-fit:cover;object-position:top}
+.rx.q{display:grid;place-items:center;font-weight:700;color:#3a3a3a}
+.grid3 .rx{width:34px;height:34px}
+.grid3 span[data-ing],.slot1[data-ing]{cursor:pointer}
+.out .rx{width:44px;height:44px}
+.rc{background:var(--pan2);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;content-visibility:auto;contain-intrinsic-size:auto 260px}
+.rh{display:flex;gap:10px;align-items:center}
+.rh .rx{width:36px;height:36px;flex:none}
+.rh b{display:block;font:700 17px/1.15 "Pixelify Sans",sans-serif}
+.rh small{color:var(--mut);font-size:13px}
+.rrow{display:flex;gap:6px;background:light-dark(#8b8b8b,#3a3a3a);padding:4px;border-radius:4px}
+.slot1{width:44px;height:44px;background:light-dark(#c6c6c6,#555);display:grid;place-items:center;border-radius:2px;box-shadow:inset 2px 2px 0 rgba(0,0,0,.2),inset -2px -2px 0 rgba(255,255,255,.35)}
+.slot1 .rx{width:34px;height:34px}
+.stn{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px;color:var(--mut);text-align:center;max-width:6em}
+.bcd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}
+.bcd dt{color:var(--mut)}
+.bcd dd{margin:0}
+.dxa{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:800px){.dxg{grid-template-columns:minmax(0,1fr)}.dxh img{width:104px;height:104px}}
 .arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .arch .pan p{margin:6px 0;font-size:14.5px}
 .mini{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
@@ -240,8 +292,10 @@ button{cursor:pointer}
   </div>
   <nav class="tabs" aria-label="Seções">
    <a href="#montar" data-v="montar">Montar time</a>
+   <a href="#dex" data-v="dex">Pokédex</a>
    <a href="#builds" data-v="builds">Builds</a>
-   <a href="#itens" data-v="itens">Itens e craft</a>
+   <a href="#craft" data-v="craft">Crafts</a>
+   <a href="#itens" data-v="itens">Held items</a>
    <a href="#meta" data-v="meta">Meta</a>
   </nav>
  </div>
@@ -271,6 +325,14 @@ button{cursor:pointer}
  </div></section>
 </div>
 
+<section id="v-dex" class="band" hidden><div class="in">
+ <h2>Pokédex</h2>
+ <p class="note">Os 1025 Pokémon com os dados do próprio Cobblemon: onde nascem, raridade, nível, evoluções, habilidades e golpes por nível. Dados do Cobblemon 1.8.4 com os datapacks do Cobbleverse 1.8.1 (spawns de Hoenn, Johto e Sinnoh incluídos). Clique num Pokémon para ver tudo.</p>
+ <div class="bar2"><input id="dq" type="search" placeholder="Buscar por nome ou número…" aria-label="Buscar na Pokédex"><select id="dt2" aria-label="Tipo"></select><select id="dg" aria-label="Geração"></select><select id="ds" aria-label="Ordenar"><option value="n">Número</option><option value="nm">Nome</option><option value="bst">Total de status</option><option value="5">Velocidade</option><option value="1">Ataque</option><option value="3">Atq. Especial</option><option value="0">PS</option></select><label class="ck"><input type="checkbox" id="di" checked> Só os que existem no Cobblemon</label><label class="ck"><input type="checkbox" id="dsp"> Só com spawn natural</label></div>
+ <p class="mut" id="dcnt">Carregando a Pokédex…</p>
+ <div class="dexg" id="dxl"></div>
+</div></section>
+
 <section id="v-builds" class="band" hidden><div class="in">
  <h2>Builds prontas</h2>
  <p class="note">Um set competitivo por Pokémon: item, habilidade, natureza, EVs e golpes. Clique em “Usar no time” para jogar no espaço selecionado e ajustar no editor.</p>
@@ -280,10 +342,19 @@ button{cursor:pointer}
 </div></section>
 
 <section id="v-itens" class="band" hidden><div class="in">
- <h2>Itens e receitas de craft</h2>
- <p class="note">Receitas do Cobblemon (base do Cobbleverse), conferidas no Cobbledex. A grade mostra os ingredientes; a posição exata pode variar, confira no livro de receitas do jogo. O Cobbleverse pode trocar receitas entre versões.</p>
+ <h2>Held items: efeito e craft</h2>
+ <p class="note">Os itens de batalha mais usados, com o efeito e a receita real do Cobbleverse 1.8.1 (grade na posição exata do jogo). Para todas as outras receitas do modpack, veja a aba Crafts.</p>
  <div class="bar2"><input id="iq" type="search" placeholder="Buscar item ou ingrediente…" aria-label="Buscar itens"><select id="ic" aria-label="Categoria"><option value="">Todas as categorias</option></select></div>
  <div class="cards" id="il"></div>
+</div></section>
+
+<section id="v-craft" class="band" hidden><div class="in">
+ <h2>Crafts do Cobbleverse</h2>
+ <p class="note">Todas as receitas do modpack Cobbleverse 1.8.1: Cobblemon 1.8.4, Mega Showdown, TMCraft (TMs), Legendary Monuments, CobbleCuisine, LumyMon, insígnias e os datapacks do próprio Cobbleverse. Lidas direto dos arquivos do pack, com as texturas originais. Clique num ingrediente para ver onde mais ele é usado.</p>
+ <div class="bar2"><input id="rq" type="search" placeholder="Buscar item, ingrediente ou golpe do TM…" aria-label="Buscar receitas"><select id="rk" aria-label="Categoria"></select><select id="rm" aria-label="Origem"></select></div>
+ <p class="mut" id="rcnt">Carregando receitas…</p>
+ <div class="cards" id="rl"></div>
+ <p style="text-align:center;margin-top:16px"><button class="sb" id="rmore" hidden>Mostrar mais</button></p>
 </div></section>
 
 <section id="v-meta" class="band" hidden><div class="in">
@@ -306,6 +377,11 @@ button{cursor:pointer}
   <div class="r"><input id="pkq" type="search" placeholder="Buscar por nome…" aria-label="Buscar Pokémon"><select id="pks" aria-label="Ordenar" style="max-width:11em"><option value="n">Nome</option><option value="bst">Total</option><option value="5">Velocidade</option><option value="1">Ataque</option><option value="3">Atq. Especial</option><option value="0">PS</option></select></div>
   <div class="tfil" id="pkt"></div></div>
  <div class="pkl" id="pkl"></div>
+</div></div>
+
+<div class="ov" id="dx" hidden><div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="dxT">
+ <div class="shh"><div class="r"><h3 id="dxT">Pokédex</h3><button class="x" data-close aria-label="Fechar">×</button></div></div>
+ <div class="shb" id="dxB"></div>
 </div></div>
 
 <div class="ov" id="md" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mdT">
@@ -534,15 +610,17 @@ const DEX=RAW.trim().split('\n').map(l=>{const [n,t,s,a,set]=l.split('|');const 
 const BY={};DEX.forEach(p=>BY[p.n.toLowerCase()]=p);
 const MV={};MOVES.split('|').forEach(x=>{const [n,t,c,b]=x.split(':');MV[n.toLowerCase()]={n,t,c,b:+b}});
 const bst=p=>p.s.reduce((a,b)=>a+b,0);
-const P=s=>s&&BY[String(s.sp).toLowerCase()];
+/* species added from the Pokédex (no curated build) carry their own definition in s.def */
+const reg=d=>{const p={n:d.n,t:d.t,s:d.s,a:d.a,dn:d.dn,x:1,mega:false,base:d.n,set:{it:'',ab:d.a[0]||'',na:'Hardy',ev:[0,0,0,0,0,0],mv:d.mv,te:d.t[0]}};BY[d.n.toLowerCase()]=p;return p};
+const P=s=>s&&(BY[String(s.sp).toLowerCase()]||(s.def&&s.def.n===s.sp?reg(s.def):undefined));
 const M=n=>MV[String(n||'').toLowerCase()];
 
 const IMM={Levitate:['ground'],'Flash Fire':['fire'],'Well-Baked Body':['fire'],'Water Absorb':['water'],'Storm Drain':['water'],'Dry Skin':['water'],'Volt Absorb':['electric'],'Lightning Rod':['electric'],'Motor Drive':['electric'],'Sap Sipper':['grass'],'Earth Eater':['ground']};
 const HALF={'Thick Fat':['fire','ice'],'Purifying Salt':['ghost'],Heatproof:['fire'],'Water Bubble':['fire']};
 const dm=(p,ab,it,a)=>{let m=p.t.reduce((x,d)=>x*E[a][d],1);if(IMM[ab]?.includes(a))m=0;if(HALF[ab]?.includes(a))m*=.5;if(it==='Air Balloon'&&a==='ground')m=0;return m};
 const mty=(m,ab)=>{let t=m.t;if(t==='normal'){if(ab==='Pixilate')t='fairy';if(ab==='Aerilate')t='flying';if(ab==='Refrigerate')t='ice'}if(ab==='Liquid Voice'&&['Hyper Voice','Boomburst'].includes(m.n))t='water';return t};
-const tok=(p,c='')=>{const [a,b=a]=p.t;return `<span class="tok ${c}" style="--a:${TC[a]};--b:${TC[b]}" aria-hidden="true"><i>${esc(p.base.replace(/[^A-Za-z]/g,'').slice(0,2))}</i><img src="${SRC('poke/'+p.n.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png')}" alt="" loading="lazy">${p.mega?'<em>M</em>':''}</span>`};
-const mk=p=>({sp:p.n,ab:p.set.ab,it:p.set.it,na:p.set.na,ev:[...p.set.ev],iv:[31,31,31,31,31,31],mv:[...p.set.mv],te:p.set.te});
+const tok=(p,c='')=>{const [a,b=a]=p.t;return `<span class="tok ${c}" style="--a:${TC[a]};--b:${TC[b]}" aria-hidden="true"><i>${esc(p.base.replace(/[^A-Za-z]/g,'').slice(0,2))}</i><img src="${SRC(p.dn?'poke/dex/'+p.dn+'.png':'poke/'+p.n.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png')}" alt="" loading="lazy">${p.mega?'<em>M</em>':''}</span>`};
+const mk=p=>({sp:p.n,ab:p.set.ab,it:p.set.it,na:p.set.na,ev:[...p.set.ev],iv:[31,31,31,31,31,31],mv:[...p.set.mv],te:p.set.te,...(p.x?{def:{n:p.n,t:p.t,s:p.s,a:p.a,dn:p.dn,mv:p.set.mv}}:{})});
 
 const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let S={name:'',lvl:100,team:[null,null,null,null,null,null],sel:0};
@@ -723,7 +801,7 @@ function parseSD(txt){
  return {out,bad};
 }
 function modal(title,note,text,btns){$('#mdT').textContent=title;$('#mdN').textContent=note;const tx=$('#mdTx');tx.value=text;tx.readOnly=!!btns.ro;$('#mdB').innerHTML=btns.list.map((b,i)=>`<button class="${i?'sb':'pri'}" data-mb="${i}">${b[0]}</button>`).join('');$('#mdB').onclick=e=>{const b=e.target.closest('[data-mb]');if(b)btns.list[+b.dataset.mb][1]()};$('#md').hidden=false;tx.focus()}
-const closeOv=()=>{$('#pk').hidden=true;$('#md').hidden=true};
+const closeOv=()=>document.querySelectorAll('.ov').forEach(o=>o.hidden=true);
 const copy=t=>{navigator.clipboard.writeText(t).then(()=>toast('Copiado!'),()=>{$('#mdTx').select();toast('Selecione o texto e use Ctrl+C.')})};
 
 /* ---------- builds view ---------- */
@@ -787,11 +865,28 @@ const PXC={};
 const IMG={'Gold Ingot':'gold_ingot.png','Block of Iron':'iron_block.png','Turtle Scute':'turtle_scute.png','Wool':'white_wool.png','Rabbit Hide':'rabbit_hide.png','String':'string.png','Sugar':'sugar.png','Rabbit Foot':'rabbit_foot.png','Blaze Rod':'blaze_rod.png','Ender Pearl':'ender_pearl.png','Tinted Glass':'tinted_glass.png','Slime Ball':'slime_ball.png','Phantom Membrane':'phantom_membrane.png','Flint':'flint.png','Bucket':'bucket.png','Obsidian':'obsidian.png','Leather Chestplate':'leather_chestplate.png','Glass':'glass.png','Ghast Tear':'ghast_tear.png','Ink Sac':'ink_sac.png','Iron Ingot':'iron_ingot.png','Feather':'feather.png','Leather Boots':'leather_boots.png','Leather':'leather.png','Redstone':'redstone.png','Golden Carrot':'golden_carrot.png','Blaze Powder':'blaze_powder.png','Glowstone Dust':'glowstone_dust.png','Lapis Lazuli':'lapis_lazuli.png','Prismarine Shard':'prismarine_shard.png','Quartz':'quartz.png','Iron Trapdoor':'iron_trapdoor.png','Clay Ball':'clay_ball.png','Glow Ink Sac':'glow_ink_sac.png','Minecart':'minecart.png','Diamond':'diamond.png','Paper':'paper.png','Golden Helmet':'golden_helmet.png','Nautilus Shell':'nautilus_shell.png','Dripstone Block':'dripstone_block.png','Golden Apple':'golden_apple.png','Amethyst Shard':'amethyst_shard.png','Fermented Spider Eye':'fermented_spider_eye.png','Gunpowder':'gunpowder.png','Armadillo Scute':'armadillo_scute.png','Bone Meal':'bone_meal.png','Red Dye':'red_dye.png','Choice Specs':'cm_choice_specs.png','Muscle Band':'cm_muscle_band.png','Heat Rock':'cm_heat_rock.png','Air Balloon':'cm_air_balloon.png','Black Belt':'cm_black_belt.png','Safety Goggles':'cm_safety_goggles.png','Sitrus Berry':'cm_sitrus_berry.png','Eviolite':'cm_eviolite.png','Utility Umbrella':'cm_utility_umbrella.png','Room Service':'cm_room_service.png','Normal Gem':'cm_normal_gem.png','Lum Berry':'cm_lum_berry.png','Silk Scarf':'cm_silk_scarf.png','Focus Sash':'cm_focus_sash.png','Binding Band':'cm_binding_band.png','Light Clay':'cm_light_clay.png','Rocky Helmet':'cm_rocky_helmet.png','Punching Glove':'cm_punching_glove.png','Life Orb':'cm_life_orb.png','Toxic Orb':'cm_toxic_orb.png','Loaded Dice':'cm_loaded_dice.png','Scope Lens':'cm_scope_lens.png','Choice Band':'cm_choice_band.png','Weakness Policy':'cm_weakness_policy.png','Flame Orb':'cm_flame_orb.png','Clear Amulet':'cm_clear_amulet.png','Everstone':'cm_everstone.png','Protector':'cm_protector.png','Choice Scarf':'cm_choice_scarf.png','Icy Rock':'cm_icy_rock.png','Ability Shield':'cm_ability_shield.png','Leftovers':'cm_leftovers.png','Heavy-Duty Boots':'cm_heavy_duty_boots.png','Red Card':'cm_red_card.png','Damp Rock':'cm_damp_rock.png','Shell Bell':'cm_shell_bell.png','Hard Stone':'cm_hard_stone.png','Smooth Rock':'cm_smooth_rock.png','Terrain Extender':'cm_terrain_extender.png','Wise Glasses':'cm_wise_glasses.png','Assault Vest':'cm_assault_vest.png','Covert Cloak':'cm_covert_cloak.png','Black Sludge':'cm_black_sludge.png','Expert Belt':'cm_expert_belt.png','Protective Pads':'cm_protective_pads.png','Blunder Policy':'cm_blunder_policy.png','Iron Ball':'cm_iron_ball.png'};
 const pix=n=>{if(PXC[n])return PXC[n];if(IMG[n])return PXC[n]=`<img class="px${/^Leather /.test(n)?' lth':''}" src="${SRC('img/'+IMG[n])}" alt="" loading="lazy">`;const [sh,pl]=(ICON[n]||'block|#9a9a9a,#c9c9c9,#6a6a6a').split('|');const [b,l,s]=(PAL[pl]||pl).split(',');const C={o:dark(s),b,l,s,w:'#ffffff'};let r='';(SH[sh]||SH.block).forEach((row,y)=>{for(let x=0;x<12;x++){const c=C[row[x]];if(c)r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/>`}});return PXC[n]=`<svg class="px" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`};
 function grid(r){const cells=[];r.forEach(x=>{for(let k=0;k<x.q;k++)cells.push(x.i)});const pad=cells.concat(Array(Math.max(0,9-cells.length)).fill(''));return `<div class="grid3" role="img" aria-label="Grade de craft: ${esc(r.map(x=>x.i+' '+x.q).join(', '))}">${pad.slice(0,9).map(c=>`<span${c?` title="${esc(c)}"`:''}>${c?pix(c):''}</span>`).join('')}</div>`}
+/* ---------- Cobbleverse recipes (recipes.json, read from the pack's jars and datapacks) ---------- */
+const RECEMB=/*@@REC@@*/null;
+let RQ=null,RQL=0,RCI=null,rShown=48;
+const rimg=x=>x?`<img class="rx" src="${SRC('img/r/'+x)}" alt="" loading="lazy">`:'<span class="rx q">?</span>';
+const rcell=c=>c?`<span title="${esc(c.n)}" data-ing="${esc(c.n)}">${rimg(c.x)}</span>`:'<span></span>';
+function rbody(r){
+ const craft=r.t.startsWith('Bancada');
+ const g=craft?(r.t==='Bancada'?r.g:r.g.concat(Array(9).fill(null)).slice(0,9)):null;
+ const left=craft?`<div class="grid3" role="img" aria-label="Grade: ${esc(r.g.map(c=>c?c.n:'vazio').join(', '))}">${g.map(rcell).join('')}</div>`:`<div class="rrow">${r.g.map(c=>`<span class="slot1"${c?` title="${esc(c.n)}" data-ing="${esc(c.n)}"`:''}>${c?rimg(c.x):''}</span>`).join('')}</div>`;
+ const tally={};r.g.forEach(c=>{if(c){const k=c.n;tally[k]=tally[k]||{c,q:0};tally[k].q++}});
+ return `<div class="craft">${left}<span class="stn"><span class="arrow">→</span>${craft?'':esc(r.t)}</span><span class="out" title="${esc(r.on)}">${rimg(r.ox)}${r.c>1?`<b>${r.c}</b>`:''}</span></div><ul class="ingl">${Object.values(tally).map(({c,q})=>`<li data-ing="${esc(c.n)}" style="cursor:pointer">${c.x?rimg(c.x).replace('class="rx"','class="rx" style="width:22px;height:22px"'):''}<span>${esc(c.n)}</span><b>×${q}</b></li>`).join('')}</ul>`}
+function loadRec(){if(RQ||RQL)return;RQL=1;const ok=j=>{RQ=j;RCI={};RQ.forEach(r=>{if(!RCI[r.o])RCI[r.o]=r});const ks=[...new Set(RQ.map(r=>r.k))].sort(),ms=[...new Set(RQ.map(r=>r.m))].sort();$('#rk').innerHTML='<option value="">Todas as categorias</option>'+ks.map(k=>`<option>${esc(k)}</option>`).join('');$('#rm').innerHTML='<option value="">Todas as origens</option>'+ms.map(k=>`<option>${esc(k)}</option>`).join('');renderRec();renderItems()};if(RECEMB){ok(RECEMB);return}fetch('recipes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(ok).catch(()=>{RQL=0;$('#rcnt').textContent='Não foi possível carregar as receitas. Recarregue a página.'})}
+function renderRec(keep){if(!RQ)return;if(!keep)rShown=48;const q=$('#rq').value.trim().toLowerCase(),k=$('#rk').value,m=$('#rm').value;
+ const l=RQ.filter(r=>(!k||r.k===k)&&(!m||r.m===m)&&(!q||(r.on+' '+(r.mv||'')+' '+r.o+' '+r.g.map(c=>c?c.n:'').join(' ')).toLowerCase().includes(q)));
+ $('#rcnt').textContent=`${l.length} receita${l.length===1?'':'s'}`;
+ $('#rl').innerHTML=l.slice(0,rShown).map(r=>`<div class="rc"><div class="rh">${rimg(r.ox)}<div><b>${esc(r.on)}${r.c>1?' ×'+r.c:''}</b><small>${esc(r.k)} · ${esc(r.m)}${r.t.startsWith('Bancada')?'':' · '+esc(r.t)}</small></div></div>${rbody(r)}</div>`).join('')||'<p class="mut">Nenhuma receita com esse filtro.</p>';
+ const rest=l.length-rShown;$('#rmore').hidden=rest<=0;$('#rmore').textContent=`Mostrar mais (${rest} restantes)`}
 function renderItems(){const q=$('#iq').value.toLowerCase(),c=$('#ic').value;
  const l=ING.filter(i=>(!c||i.c===c)&&(!q||(i.n+' '+i.e+' '+i.r.map(x=>x.i).join(' ')).toLowerCase().includes(q)));
  const uses=n=>DEX.filter(p=>p.set.it===n).map(p=>p.n);
  $('#il').innerHTML=l.map(i=>{const u=uses(i.n);return `<div class="ic"><h3 class="ih">${pix(i.n)}${esc(i.n)}</h3><span class="cat" style="background:${ICOL[i.c]};color:#fff">${esc(i.c)}</span><p>${esc(i.e)}</p>
- ${i.r.length?`<div class="craft">${grid(i.r)}<span class="arrow">→</span><span class="out" title="${esc(i.n)}">${pix(i.n)}<b>1</b></span></div><ul class="ingl">${i.r.map(x=>`<li>${pix(x.i)}<span>${esc(x.i)}${esc(x.x)}</span><b>×${x.q}</b></li>`).join('')}</ul>`:`<p class="ing"><b>Sem receita de craft.</b></p>`}
+ ${(()=>{const rr=RCI&&RCI['cobblemon:'+i.n.toLowerCase().replace(/[ -]/g,'_')];if(rr)return rbody(rr)+`<p class="ing">Receita real do Cobbleverse 1.8.1 · ${esc(rr.t)}</p>`;return i.r.length?`<div class="craft">${grid(i.r)}<span class="arrow">→</span><span class="out" title="${esc(i.n)}">${pix(i.n)}<b>1</b></span></div><ul class="ingl">${i.r.map(x=>`<li>${pix(x.i)}<span>${esc(x.i)}${esc(x.x)}</span><b>×${x.q}</b></li>`).join('')}</ul>`:`<p class="ing"><b>Sem receita de craft${RCI?' no Cobbleverse':''}.</b></p>`})()}
  ${i.o?`<p class="ing">${esc(i.o)}</p>`:''}${u.length?`<p class="ing"><b>Nas builds de:</b> ${u.slice(0,8).map(esc).join(', ')}${u.length>8?` e mais ${u.length-8}`:''}</p>`:''}</div>`}).join('')||'<p class="mut">Nenhum item encontrado.</p>'}
 
 /* ---------- meta view ---------- */
@@ -800,8 +895,52 @@ function renderMeta(){
  $('#arch').innerHTML=ARCH.map((a,i)=>`<div class="pan"><h3>${esc(a.n)}</h3><div class="mini">${a.t.map(n=>BY[n.toLowerCase()]).map(p=>tok(p,'xs')).join('')}</div><p>${esc(a.d)}</p><p class="mut"><b>Chave:</b> ${esc(a.k)}</p><p class="mut">${a.t.map(esc).join(' · ')}</p><button class="pri" data-arch="${i}">Carregar no montador</button></div>`).join('');
 }
 
+/* ---------- pokédex ---------- */
+const DEXEMB=/*@@DEX@@*/null;
+let PD=null,PDL=null;const PDI={};
+const GEN=['','Kanto','Johto','Hoenn','Sinnoh','Unova','Kalos','Alola','Galar','Paldea'];
+const LBL={legendary:'Lendário',mythical:'Mítico',ultra_beast:'Ultra Besta',paradox:'Paradoxo',starter:'Inicial',fossil:'Fóssil',baby:'Bebê'};
+const dsp=d=>SRC('poke/dex/'+d.n+'.png');
+const num=n=>'#'+String(n).padStart(4,'0');
+function loadDex(){if(PD||PDL)return;PDL=1;const ok=j=>{PD=j;PD.forEach(d=>{PDI[d.id]=d;d.lv.forEach(([,,en,t,c,b])=>{const k=en.toLowerCase();if(t&&!MV[k])MV[k]={n:en,t,c,b}})});$('#dlM').innerHTML=Object.values(MV).map(m=>`<option value="${esc(m.n)}">`).join('');renderDex()};if(DEXEMB){ok(DEXEMB);return}fetch('dex.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(ok).catch(()=>{PDL=0;$('#dcnt').textContent='Não foi possível carregar a Pokédex. Recarregue a página.'})}
+function renderDex(){if(!PD)return;const q=$('#dq').value.trim().toLowerCase().replace(/^#0*/,''),t=$('#dt2').value,g=$('#dg').value,o=$('#ds').value,imp=$('#di').checked,spn=$('#dsp').checked;
+ const l=PD.filter(d=>(!q||d.nm.toLowerCase().includes(q)||String(d.n)===q)&&(!t||d.t.includes(t))&&(!g||d.g===+g)&&(!imp||d.i)&&(!spn||d.sp.length));
+ if(o==='nm')l.sort((a,b)=>a.nm.localeCompare(b.nm));else if(o==='bst')l.sort((a,b)=>bst(b)-bst(a));else if(o!=='n')l.sort((a,b)=>b.s[+o]-a.s[+o]);else l.sort((a,b)=>a.n-b.n);
+ $('#dcnt').textContent=`${l.length} Pokémon`;
+ $('#dxl').innerHTML=l.map(d=>`<button class="dc${d.i?'':' ni'}" data-dx="${esc(d.id)}"><img src="${dsp(d)}" alt="" loading="lazy" width="96" height="96"><small>${num(d.n)}</small><b>${esc(d.nm)}</b><span>${d.t.map(chip).join('')}</span></button>`).join('')||'<p class="mut">Nenhum Pokémon com esse filtro.</p>'}
+function chainHtml(d,cur,dep){const node=`<button class="ev${d.id===cur?' on':''}" data-dx="${esc(d.id)}"><img src="${dsp(d)}" alt="" loading="lazy"><span>${esc(d.nm)}</span></button>`;const kids=dep>3?[]:d.ev.map(e=>PDI[e.to]&&e.to!==d.id?{e,d:PDI[e.to]}:null).filter(Boolean);if(!kids.length)return node;return `<div class="evr">${node}<div class="evk">${kids.map(k=>`<div class="evr2"><span class="evh">→ ${esc(k.e.how)}</span>${chainHtml(k.d,cur,dep+1)}</div>`).join('')}</div></div>`}
+function openDx(id){const d=PDI[id];if(!d)return;
+ let r=d,k=0;while(r.pr&&PDI[r.pr.f]&&k++<5)r=PDI[r.pr.f];
+ const wk=T.map(a=>[a,d.t.reduce((x,t)=>x*(E[a][t]??1),1)]);
+ const grp=(f,lab)=>{const z=wk.filter(([,m])=>f(m));return z.length?`<div class="wk"><b>${lab}</b>${z.map(([a])=>chip(a)).join('')}</div>`:''};
+ const spn=[...new Map(d.sp.map(s=>[JSON.stringify(s),s])).values()];
+ const bp=BY[d.nm.toLowerCase()],hasB=bp&&!bp.x;
+ const chain=chainHtml(r,d.id,0);
+ $('#dxT').textContent=`${num(d.n)} ${d.nm}`;
+ $('#dxB').innerHTML=`<div class="dxg"><div>
+  <div class="dxh"><img src="${dsp(d)}" alt="${esc(d.nm)}"><div class="si"><span class="nm">${esc(d.nm)}</span><span>${d.t.map(chip).join('')}</span><span>${d.i?'<span class="bdg ok">Existe no Cobblemon</span>':'<span class="bdg no">Ainda sem modelo no Cobblemon</span>'}${d.lb.map(l=>`<span class="bdg">${LBL[l]||esc(l)}</span>`).join('')}<span class="bdg">Gen ${d.g} · ${GEN[d.g]||''}</span></span></div></div>
+  ${d.d?`<p>${esc(d.d)}</p>`:''}
+  <h4>Status base · total ${bst(d)}</h4>
+  ${SN.map((n,i)=>{const v=d.s[i];return `<div class="sbr"><span>${n}</span><b>${v}</b><span class="bar"><i style="width:${Math.min(100,v/200*100)}%;background:${v<60?'#dc2626':v<90?'#f59e0b':v<110?'#22c55e':'#14b8a6'}"></i></span></div>`}).join('')}
+  <h4>Dados</h4>
+  <dl class="bcd"><dt>Habilidades</dt><dd>${d.a.map(a=>a.endsWith('*')?esc(a.slice(0,-1))+' <span class="mut">(oculta)</span>':esc(a)).join(', ')}</dd><dt>Altura</dt><dd>${d.h} m</dd><dt>Peso</dt><dd>${d.w} kg</dd><dt>Taxa de captura</dt><dd>${d.c??'—'} <span class="mut">(quanto maior, mais fácil)</span></dd><dt>Grupos de ovo</dt><dd>${d.e.map(esc).join(', ')||'—'}</dd><dt>Golpes por TM, tutor e ovo</dt><dd>${d.tm}</dd></dl>
+  <h4>Defesa</h4>
+  ${grp(m=>m>=4,'Fraco 4×')}${grp(m=>m===2,'Fraco 2×')}${grp(m=>m>0&&m<=.25,'Resiste ¼')}${grp(m=>m===.5,'Resiste ½')}${grp(m=>m===0,'Imune')}
+  <div class="dxa"><button class="pri" data-dxadd="${esc(d.id)}">Adicionar ao time</button>${hasB?`<button class="sb" data-bd="${esc(bp.n)}">Ver build competitiva</button>`:''}</div>
+ </div><div>
+  <h4>Evolução</h4>${chain}
+  <h4>Onde encontrar no Cobblemon</h4>
+  ${spn.length?`<div class="scroll"><table class="tbl stack"><thead><tr><th>Raridade</th><th>Nível</th><th>Local</th><th>Biomas</th><th>Condições</th></tr></thead><tbody>${spn.map(s=>`<tr><td>${esc(s.b)}</td><td class="n">${esc(s.l)}</td><td>${esc(s.p)}</td><td>${s.bi.map(esc).join(', ')||'—'}</td><td>${s.x.map(esc).join(', ')||'—'}</td></tr>`).join('')}</tbody></table></div>`:`<p class="mut">${d.pr?'Não nasce na natureza: evolua '+esc(PDI[d.pr.f]?.nm||d.pr.f)+' ('+esc(d.pr.how)+').':d.i?'Sem spawn natural: obtido por evento, troca, item ou estrutura.':'Ainda não está no jogo.'}</p>`}
+  <h4>Golpes por nível</h4>
+  ${d.lv.length?`<div class="mvt"><table class="tbl"><thead><tr><th>Nv.</th><th>Golpe</th><th>Tipo</th></tr></thead><tbody>${d.lv.map(([l,pt,en])=>{const o=M(en);return `<tr><td class="n">${l?l:'Evol.'}</td><td>${esc(pt)}${pt!==en?` <span class="mut">${esc(en)}</span>`:''}</td><td>${o?chip(o.t)+' <span class="mut">'+(o.c==='P'?'Físico':o.c==='S'?'Especial':'Status')+'</span>':''}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">Sem lista de golpes.</p>'}
+ </div></div>`;
+ $('#dx').hidden=false;$('#dxB').scrollTop=0}
+function addFromDex(d){let p=BY[d.nm.toLowerCase()];if(!p){const mv=[...new Set(d.lv.filter(x=>M(x[2])&&M(x[2]).c!=='T').map(x=>M(x[2]).n))].slice(-4);while(mv.length<4)mv.push('');p=reg({n:d.nm,t:d.t,s:d.s,a:d.a.map(a=>a.replace('*','')),dn:d.n,mv})}let i=S.team.findIndex(s=>!P(s));if(i<0)i=S.sel;setSlot(i,p);location.hash='montar';toast(`${d.nm} entrou no espaço ${i+1}.${p.x?' Sem build pronta: ajuste golpes e EVs no editor.':''}`)}
+
 /* ---------- routing ---------- */
-const VIEWS=['montar','builds','itens','meta'];
+const VIEWS=['montar','dex','builds','craft','itens','meta'];
+const lazyLoad=()=>{const h=location.hash;if(h==='#dex')loadDex();if(h==='#craft'||h==='#itens')loadRec()};
+addEventListener('hashchange',lazyLoad);
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'montar';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('#ctl').style.display=v==='montar'?'':'none';$('#dial').parentElement.style.display=v==='montar'?'':'none'}
 
 /* ---------- events ---------- */
@@ -850,7 +989,17 @@ addEventListener('hashchange',route);
 const cur=LS.get('cvtb-cur',null);
 if(cur&&Array.isArray(cur.team)&&cur.team.some(s=>P(s)))load(cur);else{S.name=ARCH[0].n;S.team=ARCH[0].t.map(n=>mk(BY[n.toLowerCase()]))}
 H=[snap()];hi=0;
-renderSaved();renderBuilds();renderItems();renderMeta();all();route();
+$('#dt2').innerHTML='<option value="">Todos os tipos</option>'+T.map(t=>`<option value="${t}">${TN[t]}</option>`).join('');
+$('#dg').innerHTML='<option value="">Todas as gerações</option>'+GEN.slice(1).map((g,i)=>`<option value="${i+1}">Gen ${i+1} · ${g}</option>`).join('');
+['#dq','#dt2','#dg','#ds','#di','#dsp'].forEach(s=>$(s).addEventListener('input',renderDex));
+$('#dxl').addEventListener('click',e=>{const b=e.target.closest('[data-dx]');if(b)openDx(b.dataset.dx)});
+$('#dxB').addEventListener('click',e=>{const b=e.target.closest('[data-dx]');if(b){openDx(b.dataset.dx);return}const a=e.target.closest('[data-dxadd]');if(a){closeOv();addFromDex(PDI[a.dataset.dxadd]);return}const bd=e.target.closest('[data-bd]');if(bd){closeOv();$('#bq').value=bd.dataset.bd;$('#bt').value='';$('#br').value='';$('#bm').value='';location.hash='builds';renderBuilds()}});
+['#rq','#rk','#rm'].forEach(s=>$(s).addEventListener('input',()=>renderRec()));
+$('#rmore').onclick=()=>{rShown+=48;renderRec(true)};
+const ingJump=e=>{const b=e.target.closest('[data-ing]');if(!b)return;$('#rq').value=b.dataset.ing.replace(/ \(qualquer\)$/,'');$('#rk').value='';$('#rm').value='';if(location.hash!=='#craft')location.hash='craft';else renderRec();window.scrollTo({top:$('#v-craft').offsetTop-10})};
+$('#rl').addEventListener('click',ingJump);$('#il').addEventListener('click',ingJump);
+addEventListener('hashchange',()=>{if(location.hash==='#craft')renderRec()});
+renderSaved();renderBuilds();renderItems();renderMeta();all();route();lazyLoad();
 }
 </script>
 </body>
