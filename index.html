@@ -335,10 +335,11 @@ button{cursor:pointer}
 
 <section id="v-builds" class="band" hidden><div class="in">
  <h2>Builds prontas</h2>
- <p class="note">Um set competitivo por Pokémon: item, habilidade, natureza, EVs e golpes. Clique em “Usar no time” para jogar no espaço selecionado e ajustar no editor.</p>
- <div class="bar2"><input id="bq" type="search" placeholder="Buscar Pokémon, golpe ou item…" aria-label="Buscar builds"><select id="bt" aria-label="Filtrar por tipo"></select><select id="br" aria-label="Filtrar por função"><option value="">Todas as funções</option><option>Atacante físico</option><option>Atacante especial</option><option>Setup</option><option>Suporte</option><option>Muralha</option><option>Pivô</option></select><select id="bm" aria-label="Megas"><option value="">Com e sem Mega</option><option value="0">Sem Megas</option><option value="1">Só Megas</option></select></div>
+ <p class="note">Uma build para cada Pokémon do Cobbleverse: item, habilidade, natureza, EVs, IVs e golpes. As marcadas “Competitiva” são sets testados; as “Geradas pelo movepool” são montadas a partir dos golpes que o Pokémon realmente aprende no Cobblemon 1.8.4 e do perfil de status dele. Clique em “Usar no time” para jogar no espaço selecionado e ajustar no editor.</p>
+ <div class="bar2"><input id="bq" type="search" placeholder="Buscar Pokémon, golpe ou item…" aria-label="Buscar builds"><select id="bt" aria-label="Filtrar por tipo"></select><select id="br" aria-label="Filtrar por função"><option value="">Todas as funções</option><option>Atacante físico</option><option>Atacante especial</option><option>Setup</option><option>Suporte</option><option>Muralha</option><option>Pivô</option></select><select id="bm" aria-label="Megas"><option value="">Com e sem Mega</option><option value="0">Sem Megas</option><option value="1">Só Megas</option></select><select id="bo" aria-label="Origem da build"><option value="">Todas as builds</option><option value="c">Só competitivas (testadas)</option><option value="g">Só geradas pelo movepool</option></select></div>
  <p class="mut" id="bcnt"></p>
  <div class="cards" id="bl"></div>
+ <p style="text-align:center;margin-top:16px"><button class="sb" id="bmore" hidden>Mostrar mais</button></p>
 </div></section>
 
 <section id="v-itens" class="band" hidden><div class="in">
@@ -611,7 +612,7 @@ const BY={};DEX.forEach(p=>BY[p.n.toLowerCase()]=p);
 const MV={};MOVES.split('|').forEach(x=>{const [n,t,c,b]=x.split(':');MV[n.toLowerCase()]={n,t,c,b:+b}});
 const bst=p=>p.s.reduce((a,b)=>a+b,0);
 /* species added from the Pokédex (no curated build) carry their own definition in s.def */
-const reg=d=>{const p={n:d.n,t:d.t,s:d.s,a:d.a,dn:d.dn,x:1,mega:false,base:d.n,set:{it:'',ab:d.a[0]||'',na:'Hardy',ev:[0,0,0,0,0,0],mv:d.mv,te:d.t[0]}};BY[d.n.toLowerCase()]=p;return p};
+const reg=d=>{const p={n:d.n,t:d.t,s:d.s,a:d.a,dn:d.dn,x:1,gen:d.gen,role:d.role,iv:d.iv,mega:false,base:d.n,set:d.set||{it:'',ab:d.a[0]||'',na:'Hardy',ev:[0,0,0,0,0,0],mv:d.mv,te:d.t[0]}};BY[d.n.toLowerCase()]=p;return p};
 const P=s=>s&&(BY[String(s.sp).toLowerCase()]||(s.def&&s.def.n===s.sp?reg(s.def):undefined));
 const M=n=>MV[String(n||'').toLowerCase()];
 
@@ -620,7 +621,7 @@ const HALF={'Thick Fat':['fire','ice'],'Purifying Salt':['ghost'],Heatproof:['fi
 const dm=(p,ab,it,a)=>{let m=p.t.reduce((x,d)=>x*E[a][d],1);if(IMM[ab]?.includes(a))m=0;if(HALF[ab]?.includes(a))m*=.5;if(it==='Air Balloon'&&a==='ground')m=0;return m};
 const mty=(m,ab)=>{let t=m.t;if(t==='normal'){if(ab==='Pixilate')t='fairy';if(ab==='Aerilate')t='flying';if(ab==='Refrigerate')t='ice'}if(ab==='Liquid Voice'&&['Hyper Voice','Boomburst'].includes(m.n))t='water';return t};
 const tok=(p,c='')=>{const [a,b=a]=p.t;return `<span class="tok ${c}" style="--a:${TC[a]};--b:${TC[b]}" aria-hidden="true"><i>${esc(p.base.replace(/[^A-Za-z]/g,'').slice(0,2))}</i><img src="${SRC(p.dn?'poke/dex/'+p.dn+'.png':'poke/'+p.n.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png')}" alt="" loading="lazy">${p.mega?'<em>M</em>':''}</span>`};
-const mk=p=>({sp:p.n,ab:p.set.ab,it:p.set.it,na:p.set.na,ev:[...p.set.ev],iv:[31,31,31,31,31,31],mv:[...p.set.mv],te:p.set.te,...(p.x?{def:{n:p.n,t:p.t,s:p.s,a:p.a,dn:p.dn,mv:p.set.mv}}:{})});
+const mk=p=>({sp:p.n,ab:p.set.ab,it:p.set.it,na:p.set.na,ev:[...p.set.ev],iv:[...(p.iv||[31,31,31,31,31,31])],mv:[...p.set.mv],te:p.set.te,...(p.x?{def:{n:p.n,t:p.t,s:p.s,a:p.a,dn:p.dn,mv:p.set.mv,set:p.set,iv:p.iv,gen:p.gen,role:p.role}}:{})});
 
 const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let S={name:'',lvl:100,team:[null,null,null,null,null,null],sel:0};
@@ -805,14 +806,16 @@ const closeOv=()=>document.querySelectorAll('.ov').forEach(o=>o.hidden=true);
 const copy=t=>{navigator.clipboard.writeText(t).then(()=>toast('Copiado!'),()=>{$('#mdTx').select();toast('Selecione o texto e use Ctrl+C.')})};
 
 /* ---------- builds view ---------- */
-function bset(p){const s=mk(p);const n=NAT[s.na];return `<div class="bc"><div class="sh">${tok(p,'sm')}<div class="si"><span class="nm">${esc(p.n)}</span><span>${p.t.map(chip).join('')}</span></div></div>
+function bset(p){const s=mk(p);const n=NAT[s.na];return `<div class="bc"><div class="sh">${tok(p,'sm')}<div class="si"><span class="nm">${esc(p.n)}</span><span>${p.t.map(chip).join('')}</span><span>${p.gen?'<span class="bdg">Gerada pelo movepool</span>':'<span class="bdg ok">Competitiva</span>'}</span></div></div>
  <div class="stl">${SN.map((n,i)=>`<span>${n}<b>${p.s[i]}</b></span>`).join('')}</div>
- <dl><dt>Item</dt><dd class="ih" style="gap:5px">${ICON[s.it]?pix(s.it).replace('class="px"','class="px" style="width:20px;height:20px"'):''}${esc(s.it)}</dd><dt>Habilidade</dt><dd>${esc(s.ab)}</dd><dt>Natureza</dt><dd>${s.na} (${n[2]}) ${n[0]!==n[1]?'+'+SN[n[0]]+' −'+SN[n[1]]:''}</dd><dt>EVs</dt><dd>${s.ev.map((v,i)=>v?v+' '+SN[i]:'').filter(Boolean).join(' / ')}</dd><dt>Função</dt><dd>${roles(s,p).join(', ')||'Misto'}</dd></dl>
+ <dl><dt>Item</dt><dd class="ih" style="gap:5px">${ICON[s.it]?pix(s.it).replace('class="px"','class="px" style="width:20px;height:20px"'):''}${esc(s.it)}</dd><dt>Habilidade</dt><dd>${esc(s.ab)}</dd><dt>Natureza</dt><dd>${s.na} (${n[2]}) ${n[0]!==n[1]?'+'+SN[n[0]]+' −'+SN[n[1]]:''}</dd><dt>EVs</dt><dd>${s.ev.map((v,i)=>v?v+' '+SN[i]:'').filter(Boolean).join(' / ')}</dd>${s.iv.some(v=>v!==31)?`<dt>IVs</dt><dd>${s.iv.map((v,i)=>v!==31?v+' '+SN[i]:'').filter(Boolean).join(', ')}, 31 no resto</dd>`:''}<dt>Função</dt><dd>${esc(p.role||roles(s,p).join(', ')||'Misto')}</dd></dl>
  <div class="mvs">${s.mv.map(m=>{const o=M(m);return `<span class="mc" style="--c:${o&&o.c!=='T'?TC[mty(o,s.ab)]:'#8a8f9c'}">${esc(m)}</span>`}).join('')}</div>
  <div class="row"><button class="pri" data-use="${esc(p.n)}">Usar no time</button><button class="sb" data-cp="${esc(p.n)}">Copiar</button></div></div>`}
-function renderBuilds(){const q=$('#bq').value.toLowerCase(),t=$('#bt').value,r=$('#br').value,m=$('#bm').value;
- const l=DEX.filter(p=>(!q||(p.n+' '+p.set.mv.join(' ')+' '+p.set.it+' '+p.set.ab).toLowerCase().includes(q))&&(!t||p.t.includes(t))&&(!r||roles(mk(p),p).includes(r))&&(m===''||String(+p.mega)===m));
- $('#bcnt').textContent=`${l.length} builds`;$('#bl').innerHTML=l.map(bset).join('')||'<p class="mut">Nenhuma build com esse filtro.</p>'}
+let bShown=60;
+function renderBuilds(keep){if(!keep)bShown=60;const q=$('#bq').value.toLowerCase(),t=$('#bt').value,r=$('#br').value,m=$('#bm').value,o=$('#bo').value;
+ const l=DEX.filter(p=>(!q||(p.n+' '+p.set.mv.join(' ')+' '+p.set.it+' '+p.set.ab).toLowerCase().includes(q))&&(!t||p.t.includes(t))&&(!r||roles(mk(p),p).includes(r)||(p.role||'').includes(r.split(' ')[0]))&&(m===''||String(+p.mega)===m)&&(!o||(o==='g')===!!p.gen));
+ $('#bcnt').textContent=`${l.length} builds${PD?'':' · carregando as builds dos outros Pokémon…'}`;$('#bl').innerHTML=l.slice(0,bShown).map(bset).join('')||'<p class="mut">Nenhuma build com esse filtro.</p>';
+ const rest=l.length-bShown;$('#bmore').hidden=rest<=0;$('#bmore').textContent=`Mostrar mais (${rest} restantes)`}
 
 /* ---------- items view ---------- */
 /* pixel icons: o outline, b base, l light, s shadow, w white */
@@ -902,7 +905,7 @@ const GEN=['','Kanto','Johto','Hoenn','Sinnoh','Unova','Kalos','Alola','Galar','
 const LBL={legendary:'Lendário',mythical:'Mítico',ultra_beast:'Ultra Besta',paradox:'Paradoxo',starter:'Inicial',fossil:'Fóssil',baby:'Bebê'};
 const dsp=d=>SRC('poke/dex/'+d.n+'.png');
 const num=n=>'#'+String(n).padStart(4,'0');
-function loadDex(){if(PD||PDL)return;PDL=1;const ok=j=>{PD=j;PD.forEach(d=>{PDI[d.id]=d;d.lv.forEach(([,,en,t,c,b])=>{const k=en.toLowerCase();if(t&&!MV[k])MV[k]={n:en,t,c,b}})});$('#dlM').innerHTML=Object.values(MV).map(m=>`<option value="${esc(m.n)}">`).join('');renderDex()};if(DEXEMB){ok(DEXEMB);return}fetch('dex.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(ok).catch(()=>{PDL=0;$('#dcnt').textContent='Não foi possível carregar a Pokédex. Recarregue a página.'})}
+function loadDex(){if(PD||PDL)return;PDL=1;const ok=j=>{PD=j;PD.forEach(d=>{PDI[d.id]=d;d.lv.forEach(([,,en,t,c,b])=>{const k=en.toLowerCase();if(t&&!MV[k])MV[k]={n:en,t,c,b}})});PD.forEach(d=>{if(d.b&&!BY[d.nm.toLowerCase()]){const b=d.b,mv=b.mv.slice(0,4);while(mv.length<4)mv.push('');DEX.push(reg({n:d.nm,t:d.t,s:d.s,a:d.a.map(a=>a.replace('*','')),dn:d.n,gen:1,role:b.role,iv:b.iv,set:{it:b.it,ab:b.ab,na:b.na,ev:b.ev,mv,te:b.te}}))}});renderBuilds(true);$('#dlM').innerHTML=Object.values(MV).map(m=>`<option value="${esc(m.n)}">`).join('');renderDex()};if(DEXEMB){ok(DEXEMB);return}fetch('dex.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(ok).catch(()=>{PDL=0;$('#dcnt').textContent='Não foi possível carregar a Pokédex. Recarregue a página.'})}
 function renderDex(){if(!PD)return;const q=$('#dq').value.trim().toLowerCase().replace(/^#0*/,''),t=$('#dt2').value,g=$('#dg').value,o=$('#ds').value,imp=$('#di').checked,spn=$('#dsp').checked;
  const l=PD.filter(d=>(!q||d.nm.toLowerCase().includes(q)||String(d.n)===q)&&(!t||d.t.includes(t))&&(!g||d.g===+g)&&(!imp||d.i)&&(!spn||d.sp.length));
  if(o==='nm')l.sort((a,b)=>a.nm.localeCompare(b.nm));else if(o==='bst')l.sort((a,b)=>bst(b)-bst(a));else if(o!=='n')l.sort((a,b)=>b.s[+o]-a.s[+o]);else l.sort((a,b)=>a.n-b.n);
@@ -939,6 +942,7 @@ function openDx(id){const d=PDI[id];if(!d)return;
 /* ideal stat build: curated set when there is one, otherwise derived from the base-stat profile */
 function ideal(d){
  const bp=BY[d.nm.toLowerCase()],iv=[31,31,31,31,31,31];
+ if(bp&&bp.gen)return {src:'Build gerada pelo movepool (aba Builds)',role:bp.role,na:bp.set.na,ev:[...bp.set.ev],iv:[...bp.iv],why:'Montada com os golpes que '+bp.n+' aprende no Cobblemon: item '+bp.set.it+', habilidade '+bp.set.ab+', golpes '+bp.set.mv.filter(Boolean).join(', ')+'.'};
  if(bp&&!bp.x){const ms=bp.set.mv.map(M).filter(Boolean);if(!ms.some(m=>m.c==='P')&&ms.some(m=>m.c==='S'))iv[1]=0;return {src:'Build competitiva pronta (aba Builds)',role:roles(mk(bp),bp).join(', ')||'Misto',na:bp.set.na,ev:[...bp.set.ev],iv,why:`Usa o set competitivo de ${bp.n}: item ${bp.set.it}, habilidade ${bp.set.ab}.`}}
  const [hp,at,df,sa,sd,sp]=d.s,phys=at>=sa,off=Math.max(at,sa),bulk=hp+df+sd,mixed=Math.abs(at-sa)<=10&&Math.min(at,sa)>=90;
  let role,na,ev,why;
@@ -995,7 +999,7 @@ $('#bNew').onclick=()=>{S.name='Novo time';S.team=[null,null,null,null,null,null
 $('#bExp').onclick=()=>{const t=exportSD(S.team);modal('Exportar time','Formato Pokémon Showdown. Cole no simulador para testar ou guarde para remontar no Cobblemon.',t||'O time está vazio.',{ro:1,list:[['Copiar',()=>copy($('#mdTx').value)],['Fechar',closeOv]]})};
 $('#bImp').onclick=()=>modal('Importar time','Cole um time no formato Showdown. Pokémon fora da lista do site são ignorados.','',{list:[['Importar',()=>{const r=parseSD($('#mdTx').value);if(!r.out.length){toast(r.bad.length?'Nenhum Pokémon reconhecido: '+r.bad.join(', '):'Cole um time primeiro.');return}S.team=[0,1,2,3,4,5].map(i=>r.out[i]||null);S.sel=0;commit();all();closeOv();toast(`${Math.min(6,r.out.length)} importado(s)${r.bad.length?'. Ignorados: '+r.bad.join(', '):''}.`)}],['Cancelar',closeOv]]});
 $('#bt').innerHTML='<option value="">Todos os tipos</option>'+T.map(t=>`<option value="${t}">${TN[t]}</option>`).join('');
-['#bq','#bt','#br','#bm'].forEach(s=>$(s).addEventListener('input',renderBuilds));
+['#bq','#bt','#br','#bm'].forEach(s=>$(s).addEventListener('input',()=>renderBuilds()));
 $('#bl').addEventListener('click',e=>{const u=e.target.closest('[data-use]'),c=e.target.closest('[data-cp]');if(u){const p=BY[u.dataset.use.toLowerCase()];let i=S.team.findIndex(s=>!P(s));if(i<0)i=S.sel;setSlot(i,p);location.hash='montar';toast(p.n+' adicionado ao espaço '+(i+1)+'.')}if(c){const t=exportSD([mk(BY[c.dataset.cp.toLowerCase()])]);navigator.clipboard.writeText(t).then(()=>toast('Build copiada no formato Showdown.'),()=>modal('Copiar build','Selecione e copie.',t,{ro:1,list:[['Fechar',closeOv]]}))}});
 $('#ic').innerHTML+=Object.keys(ICOL).map(c=>`<option>${c}</option>`).join('');
 ['#iq','#ic'].forEach(s=>$(s).addEventListener('input',renderItems));
@@ -1019,7 +1023,8 @@ $('#rmore').onclick=()=>{rShown+=48;renderRec(true)};
 const ingJump=e=>{const b=e.target.closest('[data-ing]');if(!b)return;$('#rq').value=b.dataset.ing.replace(/ \(qualquer\)$/,'');$('#rk').value='';$('#rm').value='';if(location.hash!=='#craft')location.hash='craft';else renderRec();window.scrollTo({top:$('#v-craft').offsetTop-10})};
 $('#rl').addEventListener('click',ingJump);$('#il').addEventListener('click',ingJump);
 addEventListener('hashchange',()=>{if(location.hash==='#craft')renderRec()});
-renderSaved();renderBuilds();renderItems();renderMeta();all();route();lazyLoad();
+$('#bo').addEventListener('input',()=>renderBuilds());$('#bmore').onclick=()=>{bShown+=60;renderBuilds(true)};
+renderSaved();renderBuilds();renderItems();renderMeta();all();route();lazyLoad();loadDex();
 }
 </script>
 </body>
