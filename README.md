@@ -3,7 +3,7 @@
 Site para montar, analisar e exportar times de Pokémon para as batalhas do Cobblemon / Cobbleverse.
 
 - **Montar time:** 6 espaços com editor de habilidade, item, natureza, Tera, golpes, EVs e IVs; nota do time, tabela de fraquezas, cobertura ofensiva, checklist de funções, ordem de velocidade e sugestões.
-- **Pokédex:** os 1025 Pokémon com status, habilidades, fraquezas, evoluções, onde nascem no Cobbleverse (raridade, nível, biomas, condições) e golpes por nível. Dados do Cobblemon 1.8.4 + datapacks do Cobbleverse 1.8.1 (`dex.json`).
+- **Pokédex:** os 1025 Pokémon com status, stats ideais (natureza, EVs, IVs e status finais nos níveis 50 e 100), habilidades, fraquezas, evoluções, onde nascem no Cobbleverse (raridade, nível, biomas, condições) e golpes por nível. Dados do Cobblemon 1.8.4 + datapacks do Cobbleverse 1.8.1 (`dex.json`).
 - **Builds:** um set competitivo para ~150 Pokémon (Gen 1–9) e 14 Megas.
 - **Crafts:** as 1952 receitas do modpack Cobbleverse 1.8.1 (Cobblemon, Mega Showdown, TMCraft, Legendary Monuments, CobbleCuisine, LumyMon, insígnias e datapacks), com grade exata e texturas originais (`recipes.json`, `img/r/`).
 - **Held items:** efeito e receita real de 43 itens de batalha.

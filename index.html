@@ -922,6 +922,7 @@ function openDx(id){const d=PDI[id];if(!d)return;
   ${d.d?`<p>${esc(d.d)}</p>`:''}
   <h4>Status base · total ${bst(d)}</h4>
   ${SN.map((n,i)=>{const v=d.s[i];return `<div class="sbr"><span>${n}</span><b>${v}</b><span class="bar"><i style="width:${Math.min(100,v/200*100)}%;background:${v<60?'#dc2626':v<90?'#f59e0b':v<110?'#22c55e':'#14b8a6'}"></i></span></div>`}).join('')}
+  ${idealHtml(d)}
   <h4>Dados</h4>
   <dl class="bcd"><dt>Habilidades</dt><dd>${d.a.map(a=>a.endsWith('*')?esc(a.slice(0,-1))+' <span class="mut">(oculta)</span>':esc(a)).join(', ')}</dd><dt>Altura</dt><dd>${d.h} m</dd><dt>Peso</dt><dd>${d.w} kg</dd><dt>Taxa de captura</dt><dd>${d.c??'—'} <span class="mut">(quanto maior, mais fácil)</span></dd><dt>Grupos de ovo</dt><dd>${d.e.map(esc).join(', ')||'—'}</dd><dt>Golpes por TM, tutor e ovo</dt><dd>${d.tm}</dd></dl>
   <h4>Defesa</h4>
@@ -935,7 +936,26 @@ function openDx(id){const d=PDI[id];if(!d)return;
   ${d.lv.length?`<div class="mvt"><table class="tbl"><thead><tr><th>Nv.</th><th>Golpe</th><th>Tipo</th></tr></thead><tbody>${d.lv.map(([l,pt,en])=>{const o=M(en);return `<tr><td class="n">${l?l:'Evol.'}</td><td>${esc(pt)}${pt!==en?` <span class="mut">${esc(en)}</span>`:''}</td><td>${o?chip(o.t)+' <span class="mut">'+(o.c==='P'?'Físico':o.c==='S'?'Especial':'Status')+'</span>':''}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">Sem lista de golpes.</p>'}
  </div></div>`;
  $('#dx').hidden=false;$('#dxB').scrollTop=0}
-function addFromDex(d){let p=BY[d.nm.toLowerCase()];if(!p){const mv=[...new Set(d.lv.filter(x=>M(x[2])&&M(x[2]).c!=='T').map(x=>M(x[2]).n))].slice(-4);while(mv.length<4)mv.push('');p=reg({n:d.nm,t:d.t,s:d.s,a:d.a.map(a=>a.replace('*','')),dn:d.n,mv})}let i=S.team.findIndex(s=>!P(s));if(i<0)i=S.sel;setSlot(i,p);location.hash='montar';toast(`${d.nm} entrou no espaço ${i+1}.${p.x?' Sem build pronta: ajuste golpes e EVs no editor.':''}`)}
+/* ideal stat build: curated set when there is one, otherwise derived from the base-stat profile */
+function ideal(d){
+ const bp=BY[d.nm.toLowerCase()],iv=[31,31,31,31,31,31];
+ if(bp&&!bp.x){const ms=bp.set.mv.map(M).filter(Boolean);if(!ms.some(m=>m.c==='P')&&ms.some(m=>m.c==='S'))iv[1]=0;return {src:'Build competitiva pronta (aba Builds)',role:roles(mk(bp),bp).join(', ')||'Misto',na:bp.set.na,ev:[...bp.set.ev],iv,why:`Usa o set competitivo de ${bp.n}: item ${bp.set.it}, habilidade ${bp.set.ab}.`}}
+ const [hp,at,df,sa,sd,sp]=d.s,phys=at>=sa,off=Math.max(at,sa),bulk=hp+df+sd,mixed=Math.abs(at-sa)<=10&&Math.min(at,sa)>=90;
+ let role,na,ev,why;
+ if(off<85&&bulk>=270){const s=df>=sd?2:4;role=s===2?'Muralha física':'Muralha especial';na=phys?(s===2?'Impish':'Careful'):(s===2?'Bold':'Calm');ev=[252,0,0,0,0,0];ev[s]=252;ev[s===2?4:2]=4;if(!phys)iv[1]=0;why=`Ataque baixo e ${s===2?'Defesa':'Def. Especial'} alta: segura golpes e vence no desgaste com status, hazards e recuperação.`}
+ else if(sp<=50&&bulk>=240){role=(phys?'Atacante físico':'Atacante especial')+' de Trick Room';na=phys?'Brave':'Quiet';ev=[252,phys?252:0,0,phys?0:252,4,0];iv[5]=0;if(!phys)iv[1]=0;why='Muito lento: com IV 0 de Velocidade e natureza −Vel ele ataca primeiro dentro da Trick Room.'}
+ else if(sp>=80&&mixed){role='Atacante misto rápido';na='Naive';ev=[0,128,0,128,0,252];why='Ataque e Atq. Especial equilibrados: divide os EVs para acertar muralhas físicas e especiais, com velocidade máxima.'}
+ else if(sp>=80){role=phys?'Sweeper físico':'Sweeper especial';na=phys?'Jolly':'Timid';ev=[4,phys?252:0,0,phys?0:252,0,252];if(!phys)iv[1]=0;why='Rápido: velocidade máxima para agir primeiro, todo o resto no atributo de ataque.'}
+ else{role=phys?'Atacante físico resistente':'Atacante especial resistente';na=phys?'Adamant':'Modest';ev=[252,phys?252:0,0,phys?0:252,4,0];if(!phys)iv[1]=0;why='Velocidade média: vale mais investir em PS e ataque do que tentar ser rápido.'}
+ return {src:'Calculado pelo perfil de status',role,na,ev,iv,why};
+}
+const fstat=(b,iv,ev,L,na,i)=>{const x=Math.floor((2*b+iv+Math.floor(ev/4))*L/100);if(!i)return b===1?1:x+L+10;const n=NAT[na]||[0,0];return Math.floor((x+5)*(n[0]!==n[1]?(n[0]===i?1.1:n[1]===i?.9:1):1))};
+function idealHtml(d){const z=ideal(d),n=NAT[z.na]||[0,0,''];
+ return `<h4>Stats ideais</h4><p style="margin:0 0 8px"><b>${esc(z.role)}</b> <span class="mut">· ${esc(z.src)}</span></p>
+ <dl class="bcd"><dt>Natureza</dt><dd>${z.na} (${n[2]}) ${n[0]!==n[1]?`<span class="up">+${SN[n[0]]}</span> <span class="dn">−${SN[n[1]]}</span>`:'neutra'}</dd><dt>EVs</dt><dd>${z.ev.map((v,i)=>v?v+' '+SN[i]:'').filter(Boolean).join(' / ')}</dd><dt>IVs</dt><dd>${z.iv.every(v=>v===31)?'31 em todos':z.iv.map((v,i)=>v!==31?`${v} ${SN[i]}`:'').filter(Boolean).join(', ')+', 31 no resto'}</dd></dl>
+ <div class="scroll" style="margin-top:8px"><table class="tbl"><thead><tr><th>Stat</th><th>Base</th><th>Nv. 50</th><th>Nv. 100</th></tr></thead><tbody>${SN.map((s,i)=>`<tr><td class="${n[0]!==n[1]&&n[0]===i?'up':n[0]!==n[1]&&n[1]===i?'dn':''}">${s}</td><td class="n">${d.s[i]}</td><td class="n">${fstat(d.s[i],z.iv[i],z.ev[i],50,z.na,i)}</td><td class="n"><b>${fstat(d.s[i],z.iv[i],z.ev[i],100,z.na,i)}</b></td></tr>`).join('')}</tbody></table></div>
+ <p class="note" style="margin-top:6px">${esc(z.why)} No Cobblemon: natureza muda com Mints, EVs vêm de batalhas e vitaminas, IVs sobem com Bottle Caps (o Cobbleverse tem receitas para eles).</p>`}
+function addFromDex(d){let p=BY[d.nm.toLowerCase()];const z=ideal(d);if(!p){const mv=[...new Set(d.lv.filter(x=>M(x[2])&&M(x[2]).c!=='T').map(x=>M(x[2]).n))].slice(-4);while(mv.length<4)mv.push('');p=reg({n:d.nm,t:d.t,s:d.s,a:d.a.map(a=>a.replace('*','')),dn:d.n,mv});p.set.na=z.na;p.set.ev=[...z.ev]}let i=S.team.findIndex(s=>!P(s));if(i<0)i=S.sel;setSlot(i,p);S.team[i].iv=[...z.iv];commit();all();location.hash='montar';toast(`${d.nm} entrou no espaço ${i+1} com os stats ideais.${p.x?' Confira os golpes no editor.':''}`)}
 
 /* ---------- routing ---------- */
 const VIEWS=['montar','dex','builds','craft','itens','meta'];
